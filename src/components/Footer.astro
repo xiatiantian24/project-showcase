@@ -18,11 +18,11 @@ const socialLinks = [
     <div
       class="flex flex-col md:grid md:grid-cols-4 lg:grid-cols-8 pb-12 pt-16 gap-16 md:gap-8"
     >
-      <!-- Credits -->
+      <!-- Colophon -->
       <div class="col-span-4 flex flex-col gap-3 max-w-lg">
         <div class="footer-title">
           <div class="line"></div>
-          <div class="flex">Credits</div>
+          <div class="flex">Colophon</div>
         </div>
         <div class="footer-content flex flex-col gap-1">
           <div class="credits">
@@ -35,10 +35,6 @@ const socialLinks = [
               href="https://lyonstype4.wixsite.com/homepage"
               target="_blank"
               rel="noopener noreferer">Daniel Lyons</a
-            >. Icons by <a
-              href="https://fontawesome.com/icons"
-              target="_blank"
-              rel="noopener noreferer">Font Awesome</a
             >. Frameworks provided by <a
               href="https://astro.build/"
               target="_blank"
@@ -47,10 +43,6 @@ const socialLinks = [
               href="https://tailwindcss.com/"
               target="_blank"
               rel="noopener noreferer">Tailwind CSS</a
-            >. Hosted on <a
-              href="https://www.netlify.com/"
-              target="_blank"
-              rel="noopener noreferer">Netlify</a
             >. View source code on <a
               href="https://github.com/xiatiantian24/project-showcase"
               target="_blank"
@@ -128,7 +120,7 @@ const socialLinks = [
   footer {
     /* font-family: "TT Fors"; */
     font-family: "Figtree";
-    color: var(--color-text-secondary);
+    color: var(--color-text-tertiary);
   }
 
   .footer-wrapper {
@@ -160,7 +152,7 @@ const socialLinks = [
   a:before {
     content: "";
     width: 0;
-    height: 1.5px;
+    height: var(--underline-height);
     background: var(--color-accent-secondary);
     position: absolute;
     left: 0;

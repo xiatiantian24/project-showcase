@@ -1,11 +1,17 @@
 ---
-const { bg, showButtons } = Astro.props;
+const { bg, showButtons, hideNameWithHero = false } = Astro.props;
 import Logo from "../components/Logo.astro";
 ---
 
 <nav class:list={["sticky top-0", bg || "bg-white"]}>
   <Logo />
-  <div id="my-name" class="hidden md:flex">Ray Xia</div>
+  <div
+    id="my-name"
+    class:list={["hidden md:flex", { "name-hidden": hideNameWithHero }]}
+    data-hide-with-hero={hideNameWithHero ? "" : undefined}
+  >
+    Ray Xia
+  </div>
 
   <ul class="menu flex gap-4 md:gap-8 text-sm pr-1">
     <li class="">
@@ -24,6 +30,8 @@ import Logo from "../components/Logo.astro";
 </nav>
 
 <script>
+  let heroNameObserver: IntersectionObserver | undefined;
+
   document.addEventListener("astro:page-load", () => {
     const links = document.querySelectorAll(".nav-link");
     const currentUrl = window.location.pathname;
@@ -39,6 +47,23 @@ import Logo from "../components/Logo.astro";
         link.classList.remove("active");
       }
     });
+
+    // Show the nav name only once the hero logos have scrolled out of view
+    heroNameObserver?.disconnect();
+    const myName = document.querySelector<HTMLElement>(
+      "#my-name[data-hide-with-hero]"
+    );
+    const heroLogos = document.querySelector(".hero-right-side");
+    if (myName && heroLogos) {
+      const navHeight = myName.closest("nav")?.offsetHeight ?? 0;
+      heroNameObserver = new IntersectionObserver(
+        ([entry]) => {
+          myName.classList.toggle("name-hidden", entry.isIntersecting);
+        },
+        { rootMargin: `-${navHeight}px 0px 0px 0px` }
+      );
+      heroNameObserver.observe(heroLogos);
+    }
   });
 </script>
 
@@ -81,19 +106,24 @@ import Logo from "../components/Logo.astro";
     color: var(--color-text-secondary);
     user-select: none;
     cursor: default;
+    transition: opacity 400ms ease-in-out;
+  }
+
+  #my-name.name-hidden {
+    opacity: 0;
   }
 
   .nav-link {
     transition: all 0.2s ease-in-out;
     border-bottom: solid transparent 1.5px;
     position: relative;
-    color: var(--color-text-secondary);
+    color: var(--color-text-tertiary);
   }
 
   .nav-link:before {
     content: "";
     width: 0;
-    height: 1.5px;
+    height: var(--underline-height);
     background: var(--color-accent-secondary);
     position: absolute;
     left: 0;
