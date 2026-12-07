@@ -12,7 +12,7 @@ const pageTitle = "Ray Xia - About";
   <main class="w-full mt-16 mb-32 md:mt-12 mb-16 px-6">
     <!-- Profile & About -->
     <div
-      class="category grid md:grid-cols-2 w-full relative gap-2 mb-32"
+      class="category grid md:grid-cols-2 w-full relative gap-2 mb-24 md:mb-36"
       id="projects"
     >
       <div class="md:col-span-1">
@@ -25,75 +25,60 @@ const pageTitle = "Ray Xia - About";
         </div>
       </div>
       <div id="about-me" class="md:col-span-1">
-        <div class="w-full mb-16">
+        <div class="w-full mb-24 ">
           <div>
             <div class="line"></div>
-            <div class="items-end">
-              <h1>Ray Xia</h1>
-              <!-- pronounced “shee-ah,” with your lower jaw slightly forward :) -->
-              <h2 class="text-sm align-middle">
-                Product Designer
-              </h2>
-            </div>
+          </div>
+          <div class="items-end">
+            <h1>Ray Xia</h1>
+            <!-- pronounced “shee-ah,” with your lower jaw slightly forward :) -->
+            <h2 class="text-sm align-middle">
+              Product Designer @ BorderX Lab
+            </h2>
           </div>
         </div>
-        <div class="about-content">
-          <p class="">
-            Hi there, I'm Ray. I love playing around with tools and thinking
-            about why they're made the way they are.
+        <div class="about-content mb-24 md:mb-32">
+          <p class="mb-4">
+            I spend my time absorbing ambiguous user problems and turning them into testable experiences with a clear value proposition. I've been enjoying helping startups present well-crafted designs in the search for product-market fit.
           </p>
 
-          <p class="">
-            So far I've been bringing
-            service innovations to life through designing apps, websites, and AI
-            chatbots for small and large companies, automating customer services, and combating nursing shortage.
+          <p class="mb-4">
+            I believe an essential part of being human is creative expression, which I explore through vibe-coding, re-examining how everyday tools are designed, and bonding with people who have an imaginative vision of the world.
           </p>
 
-          <p class="">
-            I'm currently pursuing a master's degree in human-computer
-            interaction at Carnegie Mellon, where I'm learning how to make
-            AI-powered products more explainable and acceptable.
-          </p>
+          <a
+            href="mailto:ray24xia@gmail.com"
+            class="button-sm no-transform"
+          >
+            Let's get in touch!
+          </a>
 
-          <p class="">
-            Beyond designing, my strengths lie in managing people, articulating decisions, and navigating ambiguity.
-          </p>
+        </div>
+        
+        <!-- Resume Section -->
+        <div class="resume-section">
+          <Resume />
+          <a
+            href="/pdfs/ray_xia_resume.pdf"
+            download
+            class="inline-block button-sm mt-16"
+          >
+            Download Full Resume
+          </a>
         </div>
       </div>
-    </div>
-
-    <!-- Resume -->
-    <div
-      class="category md:grid md:grid-cols-2 w-full relative gap-2 mb-32"
-      id="resume"
-    >
-      <div class="category-label md:col-span-1 pt-4">
-        <div class="sticky top-24 block relative mb-8">
-          <div>
-            <div>Resume</div>
-            <a
-              href="/pdfs/ray_xia_resume.pdf"
-              download
-              class="inline-block button-sm"
-            >
-              Download Resume
-            </a>
-          </div>
-        </div>
-      </div>
-      <Resume />
     </div>
 
     <!-- Things I Make -->
     <div class="category" id="things">
-      <div class="category-label py-4">Things I Make</div>
+      <h1>Things I Make</h1>
       
       <!-- Emoji Prosthesis -->
-      <div class="md:grid md:grid-cols-2 w-full relative gap-2 mb-16">
+      <div class="md:grid md:grid-cols-2 w-full relative gap-2 mb-20">
         <div class="category-label md:col-span-1 pt-4">
           <div class="line"></div>
           <div>Emoji Prosthesis</div>
-          <div class="text-sm description pb-4">In case you forgot to bring your phone.</div>
+          <div class="text-sm description pb-4">In case you're too occupied to text.</div>
           <a
               href="https://drive.google.com/file/d/1KEFXON0NZjVaJPbWqj-rapZCItWqnyEB/view?usp=sharing"
               target="_blank"
@@ -105,11 +90,11 @@ const pageTitle = "Ray Xia - About";
       </div>
 
       <!-- Pipe Type -->
-      <div class="md:grid md:grid-cols-2 w-full relative gap-2 mb-16">
+      <div class="md:grid md:grid-cols-2 w-full relative gap-2 mb-20">
         <div class="category-label md:col-span-1 pt-4">
           <div class="line"></div>
           <div>Pipe Type</div>
-          <div class="text-sm description pb-4">A modular set of characters designed with pipes, inspired by how much I love pipe games.</div>
+          <div class="text-sm description pb-4">An interactive type specimen, inspired by my love for pipe puzzles.</div>
           <a
               href="https://xiatiantian24.github.io/pipe-type"
               target="_blank"
@@ -117,7 +102,12 @@ const pageTitle = "Ray Xia - About";
               class="button-sm">Visit Site ↗</a
             >
         </div>
-        <div class="md:col-span-1 items-center align-middle pt-4">
+        <a
+          href="https://xiatiantian24.github.io/pipe-type"
+          target="_blank"
+          rel="noopener noreferer"
+          class="clickable-media md:col-span-1 items-center align-middle pt-4 block"
+        >
           <video
             class="media-content video w-full"
             autoplay
@@ -128,7 +118,7 @@ const pageTitle = "Ray Xia - About";
           >
             <source src="/videos/covers/pipe-cover-video.mp4" type="video/mp4" />
           </video>
-        </div>
+        </a>
       </div>
 
       <!-- How Cities Breathe -->
@@ -144,7 +134,12 @@ const pageTitle = "Ray Xia - About";
               class="button-sm">Visit Site ↗</a
             >
         </div>
-        <div class="md:col-span-1 items-center align-middle pt-4">
+        <a
+          href="https://xiatiantian24.github.io/conditional-design-3-city-weather-finder/"
+          target="_blank"
+          rel="noopener noreferer"
+          class="clickable-media md:col-span-1 items-center align-middle pt-4 block"
+        >
           <video
             class="media-content video w-full"
             autoplay
@@ -155,7 +150,7 @@ const pageTitle = "Ray Xia - About";
           >
             <source src="/videos/cities/cities-decompressed.mp4" type="video/mp4" />
           </video>
-        </div>
+        </a>
       </div>
     </div>
   </main>
@@ -164,6 +159,18 @@ const pageTitle = "Ray Xia - About";
 <style>
   h1 {
     /* font-family: "TT Fors"; */
+    font-family: "LT Cushion";
+    line-height: 1;
+    letter-spacing: -0.01rem;
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-right: 15%;
+    margin-bottom: 0.6rem;
+    color: var(--color-text-main);
+  }
+
+  h2 {
+    /* font-family: "TT Fors"; */
     font-family: "Figtree";
     line-height: 1;
     letter-spacing: 0.01rem;
@@ -171,40 +178,45 @@ const pageTitle = "Ray Xia - About";
     transform: scaleX(1.02);
     transform-origin: 0 0;
     font-weight: 450;
-    font-size: 1.6rem;
+    font-size: 1rem;
     margin-right: 15%;
     margin-bottom: 0.6rem;
-  }
-
-  h2 {
-    /* font-family: "TT Fors"; */
-    font-family: "Figtree";
-    text-transform: uppercase;
-    line-height: 1.1;
-    font-weight: 400;
-    font-size: 0.8rem;
+    color: var(--color-text-secondary);
   }
 
   #about-me {
     max-width: 28rem;
+    color: var(--color-text-main);
   }
 
-  #resume,
+
+  .resume-label {
+    font-size: 0.875rem;
+    font-weight: 450;
+    color: var(--color-text-secondary);
+    margin-top: 1rem;
+  }
+
   #things {
     border-top: 1.5px solid var(--color-border-secondary);
+    padding-top: 2rem;
   }
 
   .button-sm {
-    text-transform: uppercase;
+    text-transform: capitalize;
     margin: 0;
-    font-size: 0.8rem;
-    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    color: var(--color-text-tertiary);
     border-bottom: 1.5px solid var(--color-border-secondary);
   }
 
   .button-sm:hover {
     color: var(--color-text-main);
     border-bottom: 1.5px solid var(--color-border-main);
+  }
+
+  .no-transform {
+    text-transform: none;
   }
 
   .line {
@@ -225,6 +237,17 @@ const pageTitle = "Ray Xia - About";
 
   .description {
     color: var(--color-text-secondary);
+  }
+
+  .clickable-media {
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+  }
+
+  .clickable-media:hover {
+    border: none;
+    text-decoration: none;
   }
 
   @media screen and (min-width: 768px) {

@@ -4,59 +4,107 @@ import ThemeToggle from "./ThemeToggle.astro";
 ---
 
 <div class="w-full px-4 py-4" id="hero">
+  <div class="hero-grain" aria-hidden="true"></div>
   <div class="hero-container h-full">
-    <!-- Fixed position SVGs -->
-    <div class="hero-logo-left">
-      <img src="/svgs/ray.svg" alt="Ray" class="ray-logo" />
-    </div>
-    <div class="hero-logo-right">
-      <img src="/svgs/xia.svg" alt="Xia" class="xia-logo" />
-    </div>
-
-    <!-- Top section with role, location, and description -->
-    <div class="hero-top-section">
-      <!-- Role and location centered at top -->
-      <div class="hero-header-center">
-        <div class="hero-header-text" id="hero-role">Product Designer</div>
-        <div class="hero-header-text" id="hero-location">
-          Based in San Francisco
-        </div>
+    <!-- Left side: Description and Experience -->
+    <div class="hero-left-side">
+      <!-- Description text -->
+      <div class="hero-description" data-reveal style="--i: 2">
+        I'm a product designer who prototypes in code, ships quick experiments, and seeks to bring people across disciplines to solve tough challenges together.
       </div>
 
-      <!-- Description text centered -->
-      <div class="hero-description">
-        I specialize in human-AI collaboration for enterprise teams, with a
-        systematic approach to multi-product ecosystems and frontend engineering
-        skills that turn design into delivery fast.
-      </div>
-    </div>
-
-    <!-- Bottom section with experience -->
-    <div class="hero-bottom-section">
+      <!-- Experience -->
       <div class="hero-experience">
         <div class="hero-experience-grid">
           <div class="hero-experience-col1">
-            <div class="hero-experience-label">Prev.</div>
+            <div class="hero-experience-label" data-reveal style="--i: 3">
+              Now
+            </div>
           </div>
           <div class="hero-experience-col2">
             <div class="hero-experience-content">
-              <div class="experience-item">
-                <span class="org-name">CARNEGIE MELLON UNIV.</span> Lead Product
-                Designer
+              <div class="experience-item" data-reveal style="--i: 4">
+                Product design <span class="org-name"
+                  >@ <a
+                    class="org-link"
+                    href="https://www.borderxlab.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">BorderX Lab</a
+                  ></span
+                >
               </div>
-              <div class="experience-item">
-                <span class="org-name">BJC HEALTHCARE</span> UX Designer
+            </div>
+          </div>
+          <div class="hero-experience-col1">
+            <div class="hero-experience-label" data-reveal style="--i: 5">
+              Prev.
+            </div>
+          </div>
+          <div class="hero-experience-col2">
+            <div class="hero-experience-content">
+              <div class="experience-item" data-reveal style="--i: 6">
+                Product design <span class="org-name"
+                  >@ <a
+                    class="org-link"
+                    href="https://www.cmu.edu/enaible/"
+                    target="_blank"
+                    rel="noopener noreferrer">CMU ENAiBLE</a
+                  ></span
+                >
               </div>
-              <div class="experience-item">
-                <span class="org-name">RULAI, INC.</span> UX Designer & Engineer
+              <div class="experience-item" data-reveal style="--i: 7">
+                UX design <span class="org-name"
+                  >@ <a
+                    class="org-link"
+                    href="https://www.bjc.org/"
+                    target="_blank"
+                    rel="noopener noreferrer">BJC HealthCare</a
+                  ></span
+                >
+              </div>
+              <div class="experience-item" data-reveal style="--i: 8">
+                Design and engineering (intern) <span class="org-name"
+                  >@ <a
+                    class="org-link"
+                    href="https://new.rul.ai/"
+                    target="_blank"
+                    rel="noopener noreferrer">Rulai</a
+                  ></span
+                >
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
+
+    <!-- Right side: Logos stacked -->
+    <div class="hero-right-side">
+      <div class="hero-logo-top" data-reveal style="--i: 0">
+        <img src="/svgs/ray.svg" alt="Ray" class="ray-logo" />
+      </div>
+      <div class="hero-logo-bottom" data-reveal style="--i: 1">
+        <img src="/svgs/xia.svg" alt="Xia" class="xia-logo" />
+      </div>
+    </div>
   </div>
 </div>
+
+<!-- Runs before first paint so the hero doesn't flash before the intro -->
+<script is:inline>
+  (() => {
+    const hero = document.getElementById("hero");
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (!hero || reduceMotion || sessionStorage.getItem("heroIntroPlayed")) {
+      return;
+    }
+    sessionStorage.setItem("heroIntroPlayed", "1");
+    hero.classList.add("intro");
+    setTimeout(() => hero.classList.remove("intro"), 4400);
+  })();
+</script>
 
 <!-- Projects -->
 <div
@@ -69,6 +117,15 @@ import ThemeToggle from "./ThemeToggle.astro";
     </div>
   </div> -->
   <div class="project-wrap" id="product-and-experience">
+    <ProjectButton
+      title="Powering generative capabilities for fashion e-commerce"
+      description="BorderX Lab"
+      scopes={["Growth Experiment", "Agentic Commerce"]}
+      mediaType="image"
+      imgPath="../assets/images/bxl-cover-main.jpg"
+      altText="Cover image for the BorderX Lab project"
+      comingSoon
+    />
     <ProjectButton
       title="Streamliming shift scheduling for nurses"
       description="BJC HealthCare"
@@ -100,7 +157,7 @@ import ThemeToggle from "./ThemeToggle.astro";
       imgPath="../assets/images/rulai-cover-sq.jpg"
       altText="Cover image for the Rulai project"
     />
-    <ProjectButton
+    <!-- <ProjectButton
       title="The Path"
       description="Personal"
       scopes={["Adult Care", "Interaction Design", "Design Systems"]}
@@ -108,7 +165,7 @@ import ThemeToggle from "./ThemeToggle.astro";
       mediaType="video"
       videoSrc="/videos/covers/the-path-cover-video.mp4"
       altText="Cover video for the Path project"
-    />
+    /> -->
   </div>
 </div>
 <!-- <div class="category flex flex-col md:flex-row w-full pl-4 relative">
@@ -275,31 +332,129 @@ import ThemeToggle from "./ThemeToggle.astro";
     font-size: 1.2rem;
     transition: all 250ms ease-in-out;
     overflow: hidden;
+    position: relative;
+  }
+
+  #hero.intro [data-reveal] {
+    animation: hero-blur-in 1600ms cubic-bezier(0.2, 0.6, 0.2, 1) both;
+    animation-delay: calc(350ms + var(--i) * 180ms);
+  }
+
+  @keyframes hero-blur-in {
+    from {
+      opacity: 0;
+      filter: blur(14px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+
+  @keyframes hero-flicker {
+    0% {
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.6;
+      transform: translateX(-2px);
+    }
+    20% {
+      opacity: 0;
+      transform: none;
+    }
+    38% {
+      opacity: 0.8;
+    }
+    46% {
+      opacity: 0.15;
+      transform: translateX(1px);
+    }
+    64% {
+      opacity: 1;
+      transform: none;
+    }
+    72% {
+      opacity: 0.4;
+    }
+    84%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .hero-grain {
+    position: fixed;
+    inset: -50%;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5 0 0 0 -2.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-color: var(--color-text-main);
+    -webkit-mask-image: var(--grain);
+    mask-image: var(--grain);
+    -webkit-mask-size: 160px 160px;
+    mask-size: 160px 160px;
+  }
+
+  #hero.intro .hero-grain {
+    animation:
+      hero-grain-fade 3.8s ease-out 0.3s both,
+      hero-grain-shift 0.4s steps(4) infinite;
+  }
+
+  @keyframes hero-grain-fade {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes hero-grain-shift {
+    0% {
+      transform: translate(0, 0);
+    }
+    25% {
+      transform: translate(-7%, 4%);
+    }
+    50% {
+      transform: translate(5%, -6%);
+    }
+    75% {
+      transform: translate(-3%, -2%);
+    }
+    100% {
+      transform: translate(0, 0);
+    }
   }
 
   .hero-container {
     position: relative;
     display: flex;
     flex-direction: column;
-    /* justify-content: space-between; */
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+    /* min-height: 100vh; */
   }
 
-  .hero-top-section {
+  .hero-left-side {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding-top: 12rem;
+    max-width: 28rem;
+    gap: 3rem;
     z-index: 10;
   }
 
-  .hero-bottom-section {
+  .hero-right-side {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding-top: 35vh;
-    z-index: 10;
+    align-items: end;
+    justify-content: center;
+    gap: 1rem;
+    order: -1;
+    margin-bottom: 4rem;
   }
 
   .hero-header-center {
@@ -332,6 +487,7 @@ import ThemeToggle from "./ThemeToggle.astro";
     line-height: 1.4;
     font-weight: 300;
     color: var(--color-text-main);
+    text-align: left;
   }
 
   .hero-experience {
@@ -341,6 +497,7 @@ import ThemeToggle from "./ThemeToggle.astro";
   .hero-experience-grid {
     display: grid;
     grid-template-columns: 6rem 1fr;
+    row-gap: 0.75rem;
     font-family: "Figtree";
     font-size: 0.8rem;
     line-height: 1.4;
@@ -354,31 +511,22 @@ import ThemeToggle from "./ThemeToggle.astro";
     color: var(--color-text-main);
   }
 
-  .hero-logo-left {
-    position: absolute;
-    left: 0;
-    top: 75%;
-    transform: translateY(-50%);
-    z-index: 5;
-  }
-
-  .hero-logo-right {
-    position: absolute;
-    right: 0;
-    top: 80%;
-    transform: translateY(-50%);
-    z-index: 5;
+  .hero-logo-top,
+  .hero-logo-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .ray-logo {
-    height: 15vw;
+    height: 25vw;
     width: auto;
     max-width: none;
     transform-origin: left center;
   }
 
   .xia-logo {
-    height: 15vw;
+    height: 25vw;
     width: auto;
     max-width: none;
     transform-origin: right center;
@@ -387,7 +535,7 @@ import ThemeToggle from "./ThemeToggle.astro";
   .experience-item {
     font-size: 0.8rem;
     color: var(--color-text-main);
-    padding-bottom: 0.35rem;
+    padding-bottom: 0.5rem;
     font-weight: 400;
   }
 
@@ -395,7 +543,35 @@ import ThemeToggle from "./ThemeToggle.astro";
     padding-bottom: 0;
   }
 
+  .org-link,
+  .org-link:hover {
+    position: relative;
+    border-bottom: none;
+    color: var(--color-text-tertiary);
+    transition: color 0.2s ease-in-out;
+  }
+
+  .org-link:before {
+    content: "";
+    width: 0;
+    height: var(--underline-height);
+    background: var(--color-accent-secondary);
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .org-link:hover {
+    color: var(--color-text-main);
+  }
+
+  .org-link:hover:before {
+    width: 100%;
+  }
+
   .org-name {
+    color: var(--color-text-tertiary);
     font-weight: 300;
     padding-right: 0.25rem;
   }
@@ -434,30 +610,14 @@ import ThemeToggle from "./ThemeToggle.astro";
       width: 8rem;
     }
 
-    .hero-container {
-    }
-
-    .hero-top-section {
-      padding-top: 8rem;
-    }
-
-    .hero-header-center {
-      margin-bottom: 3rem;
-    }
-
-    .hero-header-text {
-      font-size: 1rem;
+    .hero-left-side {
+      margin-left: 3rem;
     }
 
     .hero-description {
       font-size: 1.4rem;
       max-width: 540px;
       letter-spacing: -0.01rem;
-      height: 6.2rem;
-    }
-
-    .hero-bottom-section {
-      padding-top: 45vh;
     }
 
     .hero-experience-grid {
@@ -470,6 +630,11 @@ import ThemeToggle from "./ThemeToggle.astro";
 
     .experience-item {
       font-size: 0.85rem;
+    }
+
+    .ray-logo,
+    .xia-logo {
+      height: 16vw;
     }
   }
 
@@ -497,12 +662,24 @@ import ThemeToggle from "./ThemeToggle.astro";
       letter-spacing: 0.005rem;
     }
 
-    .hero-header-text {
-      font-size: 0.9rem;
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding-top: 8rem;
+      padding-bottom: 8rem;
     }
 
-    #hero-location {
-      font-size: 0.85rem;
+    .hero-left-side {
+      gap: 4rem;
+    }
+
+    .hero-right-side {
+      order: 0;
+      margin-bottom: 0;
+      gap: 2rem;
+      transform: translateY(8rem);
     }
 
     .hero-description {
@@ -510,12 +687,9 @@ import ThemeToggle from "./ThemeToggle.astro";
       max-width: 640px;
     }
 
-    .ray-logo {
-      height: clamp(100px, 20vh, 180px);
-    }
-
+    .ray-logo,
     .xia-logo {
-      height: clamp(100px, 20vh, 180px);
+      height: clamp(120px, 18vh, 200px);
     }
 
     .hero-experience-content {
@@ -528,10 +702,15 @@ import ThemeToggle from "./ThemeToggle.astro";
       width: 15rem;
     }
 
-    .ray-logo {
-      height: 20vh;
+    .hero-container {
+      gap: 6rem;
     }
 
+    .hero-left-side {
+      gap: 5rem;
+    }
+
+    .ray-logo,
     .xia-logo {
       height: 20vh;
     }

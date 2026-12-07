@@ -4,7 +4,7 @@ import { ViewTransitions } from "astro:transitions";
 import { Image } from "astro:assets";
 
 interface Props {
-  href: string;
+  href?: string;
   title: string;
   description: string;
   scopes: string[];
@@ -12,6 +12,7 @@ interface Props {
   imgPath?: string;
   videoSrc?: string;
   mediaType?: "image" | "video";
+  comingSoon?: boolean;
 }
 
 const {
@@ -23,7 +24,13 @@ const {
   imgPath,
   videoSrc,
   mediaType = "image",
+  comingSoon = false,
 } = Astro.props;
+
+const Wrapper = comingSoon ? "div" : "a";
+const wrapperProps = comingSoon
+  ? { class: "coming-soon", tabindex: "0", "aria-label": `${title} (coming soon)` }
+  : { href };
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
   "../assets/images/*"
@@ -42,7 +49,7 @@ if (mediaType === "image" && !images[imgPath]) {
   data-mediatype={mediaType}
   data-imgpath={imgPath}
 >
-  <a href={href}>
+  <Wrapper {...wrapperProps}>
     <div class="button">
       <!-- Text content at top -->
       <div class="text-content">
@@ -80,10 +87,30 @@ if (mediaType === "image" && !images[imgPath]) {
             </video>
           )
         }
+        {comingSoon && <div class="coming-soon-label">Coming soon</div>}
       </div>
     </div>
-  </a>
+  </Wrapper>
 </project-button>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLElement>(".coming-soon").forEach((card) => {
+      if (card.dataset.bound) return;
+      card.dataset.bound = "true";
+      card.addEventListener("click", () => card.classList.toggle("is-active"));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          card.classList.toggle("is-active");
+        }
+      });
+      card.addEventListener("mouseleave", () =>
+        card.classList.remove("is-active")
+      );
+    });
+  });
+</script>
 
 <script>
   // Temporarily disabled cursor following effect
@@ -195,6 +222,7 @@ if (mediaType === "image" && !images[imgPath]) {
     font-size: 1.45rem;
     transition: all 250ms ease-in-out;
     color: var(--color-text-main);
+    margin-top: 0.2rem;
   }
 
   .project-scope {
@@ -229,9 +257,50 @@ if (mediaType === "image" && !images[imgPath]) {
     object-fit: cover;
   }
 
-  a {
+  a,
+  .coming-soon {
     display: block;
     padding: 0;
+  }
+
+  .coming-soon {
+    cursor: default;
+    outline: none;
+  }
+
+  .coming-soon .media-container {
+    position: relative;
+  }
+
+  .coming-soon .media-content {
+    transition: filter 250ms ease-in-out;
+  }
+
+  .coming-soon-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "LT Cushion";
+    font-weight: 375;
+    font-size: 1.45rem;
+    color: var(--color-text-secondary);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms ease-in-out;
+  }
+
+  .coming-soon:hover .media-content,
+  .coming-soon:focus-visible .media-content,
+  .coming-soon.is-active .media-content {
+    filter: saturate(0%) contrast(80%) opacity(60%);
+  }
+
+  .coming-soon:hover .coming-soon-label,
+  .coming-soon:focus-visible .coming-soon-label,
+  .coming-soon.is-active .coming-soon-label {
+    opacity: 1;
   }
 
 
