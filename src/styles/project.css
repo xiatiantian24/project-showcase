@@ -1,5 +1,5 @@
 section {
-  max-width: 42rem;
+  max-width: var(--content-max-width);
   margin: auto;
   margin-bottom: 1rem;
   margin-top: 1rem;
@@ -7,23 +7,97 @@ section {
 
 
 h3 {
-  font-family: "LT Cushion";
-  font-weight: 600;
-  font-size: 0.9rem;
-  margin-bottom: 1.2rem;
-  line-height: 1.2;
-  letter-spacing: 0.01rem;
-  color: var(--color-text-tertiary);
+  font-family: "Figtree";
+  line-height: 1.25;
+  font-weight: 450;
+  letter-spacing: -0.01rem;
+  color: var(--color-text-body);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-accent);
+  text-transform: capitalize;
 }
 
-h4 {
+section h3 {
+  display: inline-block;
+}
+
+.has-next {
+  cursor: pointer;
+}
+
+/* Enlarges the 1.5px line's hover target and bridges the gap down to its h3 */
+.line.has-next {
+  position: relative;
+}
+
+.line.has-next::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem 0 -0.4rem;
+}
+
+/* Cursor follower created by ProjectLayout's script; positioned via transform from JS */
+.h3-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: "Figtree";
-  font-weight: 500;
-  font-size: 1.5rem;
-  margin-bottom: 2rem;
-  line-height: 1.4;
-  letter-spacing: -0.02rem;
+  font-size: 0.95rem;
+  font-weight: 450;
+  letter-spacing: -0.01rem;
+  white-space: nowrap;
+  color: var(--color-text-tertiary);
+  pointer-events: none;
+  /* Eyelids: closed is a zero-height slit at the horizontal midline */
+  clip-path: inset(50% 0 50% 0);
+  transition: clip-path 140ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.h3-follower.is-open {
+  clip-path: inset(0 0 0 0);
+}
+
+.h3-follower-icon {
+  display: flex;
+  width: 1.8rem;
+  height: 1.9rem;
+}
+
+.h3-follower-icon svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The source SVG's 1-unit stroke would shrink to a hairline at this size */
+.h3-follower-icon path {
+  stroke: currentColor;
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .h3-follower {
+    transition: none;
+  }
+}
+
+h4,
+.summary-lead {
+  font-family: "LT Cushion";
+  font-weight: 375;
+  font-style: normal;
+  line-height: 1.2;
+  transform: scaleY(1.01);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
   color: var(--color-text-headline);
+  letter-spacing: -0.03rem;
 }
 
 h5 {
@@ -37,7 +111,6 @@ h5 {
 
 p {
   margin-bottom: 2rem;
-  letter-spacing: -0.01rem;
 }
 
 p a {
@@ -55,23 +128,108 @@ a:hover {
 }
 
 figcaption {
-  color: var(--color-text-tertiary);
-  margin-top: 0.3rem;
+  font-family: "Figtree";
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+  margin-top: 1.25rem;
   font-size: 0.9rem;
-  line-height: 1.4;
-  /* max-width: 42rem; */
+  text-align: center;
+  letter-spacing: -0.01rem;
 }
 
+/* cqw is measured against <main> (container in ProjectLayout), so figures nested in padded wrappers or sections still span the page */
 .figure-large {
-  max-width: 100%;
+  width: 100cqw;
+  margin-inline: calc(50% - 50cqw);
+  margin-block: var(--figure-gap);
   overflow: hidden;
 }
 
 .figure-large img {
-  border-radius: 0.75rem;
-  border: 1px solid var(--color-border-secondary);
   width: 100%;
   height: auto;
+}
+
+/* Backdrop for images with transparent areas */
+.figure-large img,
+.figure-medium img {
+  background-color: var(--color-bg-figure);
+}
+
+/* Shrinks the picture inside its backdrop without changing the figure size.
+   Needs --figure-ratio (height / width) set on the figure */
+.figure-inset img {
+  --inset: calc((1 - var(--figure-scale)) * 100%);
+  padding: calc(var(--inset) / 2 * var(--figure-ratio)) calc(var(--inset) / 2);
+}
+
+.figure-inset--bottom img {
+  padding-top: calc(var(--inset) * var(--figure-ratio));
+  padding-bottom: 0;
+}
+
+.figure-large figcaption {
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .figure-large {
+    width: var(--wide-width);
+    margin-inline: calc(50% - var(--wide-width) / 2);
+  }
+
+
+  .figure-large figcaption {
+    padding-inline: 0;
+  }
+}
+
+.figure-medium {
+  width: 100cqw;
+  margin-inline: calc(50% - 50cqw);
+  margin-block: var(--figure-gap);
+  overflow: hidden;
+}
+
+.figure-medium img,
+.figure-medium video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure-medium figcaption {
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .figure-medium {
+    --figure-medium-width: min(var(--content-max-width), 100cqw - 3rem);
+    width: var(--figure-medium-width);
+    margin-inline: calc(50% - var(--figure-medium-width) / 2);
+  }
+
+
+  .figure-medium figcaption {
+    padding-inline: 0;
+  }
+}
+
+/* Inside multi-column galleries, the grid cell sets the width */
+.grid > .figure-medium {
+  width: 100%;
+  margin: 0;
+}
+
+/* Neighbours' own margins (e.g. my-20) would win the margin collapse, so pin them to the figure gap too */
+:is(.figure-large, .figure-medium):not(.grid > *) + * {
+  margin-top: var(--figure-gap);
+}
+
+*:has(+ :is(.figure-large, .figure-medium):not(.grid > *)) {
+  margin-bottom: var(--figure-gap);
 }
 
 ul {
@@ -84,7 +242,7 @@ ol {
 
 .insight-card {
   border: 1px solid var(--color-border-secondary);
-  border-radius: 0.75rem;
+  border-radius: var(--border-radius-reg);
   overflow: hidden;
   margin-bottom: 2.5rem;
   line-height: 1.3;
@@ -145,15 +303,16 @@ video {
 
 .result-highlight {
   font-family: "LT Cushion";
-  font-weight: 300;
+  font-weight: 375;
   font-size: 1.8rem;
+  color: var(--color-text-headline);
 }
 
 .tip {
   padding: 1.8rem;
   font-size: 0.9rem;
   background-color: var(--color-bg-secondary);
-  border-radius: 0.75rem;
+  border-radius: var(--border-radius-reg);
   border: 1px solid var(--color-border-secondary);
   letter-spacing: -0.01rem;
 }
@@ -211,7 +370,26 @@ video {
 .line {
   width: 26px;
   border-bottom: 1.5px solid var(--color-border-secondary);
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Labelled lists: the details box in ProjectLayout and in-page lists like BeyondStyle's questions */
+.detail-title {
+  padding-bottom: 0.6rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.detail-item {
+  margin-bottom: 0.15rem;
+  padding-bottom: 0.15rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .detail-title {
+    padding-bottom: 0.8rem;
+  }
 }
 
 .img-wrap {
@@ -224,4 +402,45 @@ video {
   flex: 1;
   width: 0; /* This allows flex to determine width based on flex: 1 */
   min-width: 0; /* Prevents flex items from overflowing */
+}
+
+/* Side-by-side images inside one figure, each with its own caption */
+.figure-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+}
+
+@media (min-width: 640px) {
+  .figure-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Inset video on the figure backdrop, e.g. a screen recording */
+.figure-video {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: var(--color-bg-figure);
+}
+
+/* Shadow lives on the frame because the video's clip-path would cut it off */
+.figure-video-frame {
+  max-width: 100%;
+  max-height: 100%;
+  filter: var(--shadow-reg-drop);
+}
+
+/* Exports often carry a dark edge row; the inset hides it */
+.figure-video video {
+  display: block;
+  max-width: 100%;
+  clip-path: inset(1px round 0.5rem);
+}
+
+@media (min-width: 1024px) {
+  .figure-video {
+  }
 }

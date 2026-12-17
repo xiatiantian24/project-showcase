@@ -20,7 +20,7 @@ const socialLinks = [
     >
       <!-- Colophon -->
       <div class="col-span-4 flex flex-col gap-3 max-w-lg">
-        <div class="footer-title">
+        <div class="footer-title type-label">
           <div class="line"></div>
           <div class="flex">Colophon</div>
         </div>
@@ -54,13 +54,13 @@ const socialLinks = [
 
       <!-- Contact -->
       <div class="col-span-2 flex flex-col gap-3">
-        <div class="footer-title">
+        <div class="footer-title type-label">
           <div class="line"></div>
           <div class="flex">Contact</div>
         </div>
         <div class="footer-links flex flex-col gap-2 w-min">
           <a
-            class="flex py-0.5"
+            class="flex py-0.5 type-meta"
             href="mailto:ray24xia@gmail.com"
             id="email-link">ray24xia@gmail.com</a
           >
@@ -70,7 +70,7 @@ const socialLinks = [
 
       <!-- Social -->
       <div class="col-span-2 flex flex-col gap-3">
-        <div class="footer-title">
+        <div class="footer-title type-label">
           <div class="line"></div>
           <div class="flex">Social</div>
         </div>
@@ -182,10 +182,6 @@ const socialLinks = [
   }
 
   .footer-title {
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--color-text-main);
-    text-transform: uppercase;
     width: min-content;
   }
 
@@ -201,6 +197,5 @@ const socialLinks = [
 
   #email-link {
     text-transform: lowercase;
-    font-size: 0.9rem;
   }
 </style>

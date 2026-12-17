@@ -1,0 +1,1244 @@
+---
+import "../../styles/global.css";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import { Image } from "astro:assets";
+import cover from "../../assets/images/bs-cover-main.png";
+---
+
+<ProjectLayout
+  projectTitle="Powering generative capabilities for fashion e-commerce"
+  projectDescription="BorderX Lab"
+  summary={[
+    "Shaping the role of generative AI to help shoppers make more informed decisions.",
+    `Over a year, I owned the design of 18 shipped generative features on <a href="https://www.beyondstyle.us/" target="_blank" rel="noopener noreferrer">BeyondStyle</a>. This case study covers some of the key experiments that shaped the Product Detail Page over four months.`,
+    `If you’d like to learn more about the full project, please <a class="reach-out-link" href="mailto:ray24xia@gmail.com">reach out to me</a>.`,
+  ]}
+  tags={["AI Products and Features", "Growth Experiment"]}
+  detail1Title="Role / Skills"
+  detail1Content={[
+    "Product Design",
+    "Product Strategy",
+    "Prototyping",
+    "Prompt Engineering",
+  ]}
+  detail2Title="Team"
+  detail2Content={["1 Product Manager", "4 Engineers"]}
+  detail3Title="Timeline"
+  detail3Content={["October 2025 - Ongoing"]}
+  detail4Title="Tools Used"
+  detail4Content={[
+    "Google AI Studio",
+    "Google Analytics",
+    "Claude Code",
+    "Figma",
+  ]}
+>
+  <!-- Cover Image -->
+  <Image
+    class="cover-img mx-auto"
+    src={cover}
+    alt="BeyondStyle generative features across the Product Detail Page"
+    slot="cover-img"
+    loading="eager"
+    widths={[960, 1440, 2160]}
+    sizes="(min-width: 1024px) 75vw, 100vw"
+  />
+
+  <div class="project-content px-6" slot="content">
+    <!-- Problem -->
+    <section class="section-start my-20">
+      <div class="line"></div>
+      <h3>Problem</h3>
+      <h4>
+        BeyondStyle is a fashion comparison platform for online shoppers to
+        discover and compare products and deals across sellers.
+      </h4>
+      <div>
+        <p>
+          We had high-intent visitors - 80%+ of sessions land on a product page.
+          However, purchase click-through rate remained low, and nearly 40% of
+          sessions ended within 5 seconds.
+        </p>
+      </div>
+    </section>
+
+    <div class="figure-large mx-auto">
+      <img
+        src="/images/beyond-style/bs-user-journey.png"
+        alt="Shopper journey showing BeyondStyle meeting shoppers at a high-intent yet isolated moment"
+        loading="lazy"
+        width="3858"
+        height="1461"
+      />
+      <figcaption>
+        BeyondStyle met shoppers at a high-intent yet isolated moment
+      </figcaption>
+    </div>
+
+    <section class="mb-12">
+      <div>
+        <p>
+          The page focused largely on price tracking and comparison, but in
+          reality, shoppers jump back and forth between exploring and comparing
+          before they decide. Because the page served only the price side of
+          that loop, any doubt about other qualities, such as fit or style, sent
+          shoppers elsewhere for reassurance.
+        </p>
+      </div>
+    </section>
+
+    <div
+      class="figure-large figure-inset figure-inset--bottom mx-auto"
+      style="--figure-ratio: 1572 / 3150;"
+    >
+      <img
+        src="/images/beyond-style/bs-current-pdp.png"
+        alt="The existing BeyondStyle product detail page, focused on price tracking and comparison"
+        loading="lazy"
+        width="3150"
+        height="1572"
+      />
+      <figcaption>
+        BeyondStyle’s differentiators were almost exclusively price tracking and
+        comparison
+      </figcaption>
+    </div>
+
+    <!-- Opportunity -->
+    <section class="section-start my-20">
+      <div class="line"></div>
+      <h3>Opportunity</h3>
+      <h4>
+        I prioritized three user questions and explored where generative AI’s
+        creativity and research capabilities could play a role in answering
+        them:
+      </h4>
+      <div class="tip-container">
+        <div>
+          <div class="detail-title type-label">
+            <div class="line"></div>
+            <div>Question 1</div>
+          </div>
+          <div class="detail-item type-meta">Does this item fit my style?</div>
+        </div>
+        <div>
+          <div class="detail-title type-label">
+            <div class="line"></div>
+            <div>Question 2</div>
+          </div>
+          <div class="detail-item type-meta">Do I trust this seller?</div>
+        </div>
+        <div>
+          <div class="detail-title type-label">
+            <div class="line"></div>
+            <div>Question 3</div>
+          </div>
+          <div class="detail-item type-meta">
+            How does it compare to my other options?
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Approach -->
+    <section class="section-start mt-20 mb-20">
+      <div class="line"></div>
+      <h3>My Approach</h3>
+      <ol>
+        <li>
+          <span class="font-semibold">Formulate.</span> Match user needs with
+          gen AI capabilities to form hypotheses and ideas.
+        </li>
+        <li>
+          <span class="font-semibold">Prototype.</span> Live product data + a
+          rough prompt = a working prototype.
+        </li>
+        <li>
+          <span class="font-semibold">Check & iterate.</span> Run quality checks
+          on the outputs and modify prompts and rules.
+        </li>
+        <li>
+          <span class="font-semibold">Design.</span> Define feature rules, user
+          experience, and fallback behaviors, then shape it into a module that
+          fits the page.
+        </li>
+        <li>
+          <span class="font-semibold">Validate.</span> Run live tests with real
+          users against key metrics, then decide which parts of the feature to
+          ramp up or drop.
+        </li>
+      </ol>
+    </section>
+
+    <div class="figure-large mx-auto">
+      <img
+        src="/images/beyond-style/bs-approach.png"
+        alt="My general workflow approaching the problem"
+        loading="lazy"
+        width="3300"
+        height="1563"
+      />
+      <figcaption>My general workflow approaching the problem</figcaption>
+    </div>
+    <!-- Capability 1: Styling -->
+    <section class="section-start mt-20 mb-12">
+      <div class="line"></div>
+      <h3>Capability 1</h3>
+      <h4>Does this item fit my style?</h4>
+      <div>
+        <p>
+          I started with a small, quick FAQ section featuring types of questions
+          commonly asked about fashion products. Observing styling questions
+          drawing almost twice the engagement of other questions partially
+          validated my idea of focusing the experiment on styling. However, the
+          best answers I could tune the model to deliver were still generic and
+          unappealing.
+        </p>
+      </div>
+    </section>
+
+    <div class="figure-large figure-pair mx-auto">
+      <div>
+        <img
+          src="/images/beyond-style/bs-faq-a.png"
+          alt="FAQ answer as a generic text response using only product knowledge"
+          loading="lazy"
+          width="2940"
+          height="2100"
+        />
+        <figcaption>
+          Generic text response with sole product knowledge
+        </figcaption>
+      </div>
+      <div>
+        <img
+          src="/images/beyond-style/bs-faq-b.png"
+          alt="FAQ answer as a visualized response using BeyondStyle’s product listings"
+          loading="lazy"
+          width="2940"
+          height="2100"
+        />
+        <figcaption>
+          Visualized response with BeyondStyle’s product listing knowledge
+        </figcaption>
+      </div>
+    </div>
+
+    <section class="mb-20">
+      <div>
+        <p>
+          I hypothesized that shoppers need to see styling advice rather than
+          read it, as concrete, product-specific cues would help them judge
+          whether an item suits them. So I turned to Google AI Studio to test
+          whether a model, given BeyondStyle's product data, could make
+          recommendations that were visual and actionable rather than generic.
+        </p>
+      </div>
+    </section>
+
+    <div class="figure-large figure-pair mx-auto">
+      <div>
+        <img
+          src="/images/beyond-style/bs-tryon-a.png"
+          alt="Try-on design option"
+          loading="lazy"
+          width="2940"
+          height="2115"
+        />
+        <figcaption>Real-time try-on</figcaption>
+      </div>
+      <div>
+        <div class="figure-video" style="aspect-ratio: 2940/2115;">
+          <div class="figure-video-frame">
+            <video
+              src="/images/beyond-style/bs-tryon-b.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            ></video>
+          </div>
+        </div>
+        <figcaption>Pre-generated outfits</figcaption>
+      </div>
+    </div>
+
+    <!-- Prompt engineering and model limitations -->
+    <section class="mb-12">
+      <div>
+        <p>
+          With a functional prototype, I weighed two design options. Real-time
+          try-on is personalized and differentiating, but slow, with safety and
+          trust concerns and less control over quality. Pre-generated outfit
+          views have no wait time and low privacy risk, but are generic and need
+          moderation. I chose pre-generated outfits because they were
+          lightweight to test, and sessions with outfit impressions saw 36%
+          longer session length and 88% higher click-through rate. So I scaled
+          outfits to more product pages and moved try-on to the roadmap as a
+          later add-on.
+        </p>
+        <p>
+          As I learned the limits of the model and refined prompts, each lesson
+          turned into a decision that impacted how outfits were generated.
+        </p>
+      </div>
+    </section>
+
+    <div class="figure-large prompt-module mx-auto">
+      <div class="prompt-text">
+        <p class="prompt-title">
+          How prompt engineering and model limitations impact UX
+        </p>
+        <div class="prompt-accordion">
+          <div class="prompt-item is-open">
+            <button
+              class="prompt-trigger"
+              aria-expanded="true"
+              aria-controls="prompt-answer-a"
+              data-index="0"
+            >
+              <span class="prompt-chevron" aria-hidden="true">
+                &gt;
+              </span>
+              <span>
+                Generated outfits are prone to errors when having too many items
+                in an outfit...
+              </span>
+            </button>
+            <div class="prompt-answer" id="prompt-answer-a">
+              <p>
+                Limit to 5 products max in each outfit, with two max kinds of
+                accessories.
+              </p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <button
+              class="prompt-trigger"
+              aria-expanded="false"
+              aria-controls="prompt-answer-b"
+              data-index="1"
+            >
+              <span class="prompt-chevron" aria-hidden="true">
+                &gt;
+              </span>
+              <span>
+                Generated human models can portrait a range of body shapes but are
+                poor at estimating sizing fit...
+              </span>
+            </button>
+            <div class="prompt-answer" id="prompt-answer-b">
+              <p>
+                Generate diverse body shapes only when visualizing one-size
+                items.
+              </p>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <button
+              class="prompt-trigger"
+              aria-expanded="false"
+              aria-controls="prompt-answer-c"
+              data-index="2"
+            >
+              <span class="prompt-chevron" aria-hidden="true">
+                &gt;
+              </span>
+              <span>
+                Lifestyle backgrounds are hard to balance between realism and
+                variety...
+              </span>
+            </button>
+            <div class="prompt-answer" id="prompt-answer-c">
+              <p>
+                Choose consistent neutral background over detailed, lifestyle
+                backgrounds.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="prompt-media">
+        <img
+          class="prompt-image is-active"
+          src="/images/beyond-style/bs-prompt-1.png"
+          alt="Generated outfit limited to five products with at most two kinds of accessories"
+          loading="lazy"
+          width="1977"
+          height="1461"
+        />
+        <img
+          class="prompt-image"
+          src="/images/beyond-style/bs-prompt-2.png"
+          alt="Generated outfit showing diverse body shapes for a one-size item"
+          loading="lazy"
+          width="1977"
+          height="1461"
+        />
+        <img
+          class="prompt-image"
+          src="/images/beyond-style/bs-prompt-3.png"
+          alt="Generated outfit on a consistent neutral background"
+          loading="lazy"
+          width="1977"
+          height="1461"
+        />
+      </div>
+    </div>
+
+    <!-- Capability 2: Seller trust -->
+    <section class="section-start mt-20 mb-12">
+      <div class="line"></div>
+      <h3>Capability 2</h3>
+      <h4>Do I trust this seller?</h4>
+      <div>
+        <p>
+          Price wasn't the only thing shoppers needed to know. I discovered that
+          sellers' shipping and return policies on the product page were
+          incomplete and hidden, which was a data problem that could also
+          benefit from better design. So I wrote an agentic skill that runs
+          weekly, looks up every seller's policy, flags conflicts and
+          low-confidence results for review, and posts the updated rules to the
+          site. After I shared my skill with the team, three other business
+          areas went on to use it to unblock their own work.
+        </p>
+        <p>
+          The existing policy module was hidden and never made clear who sells
+          and ships the item, so shoppers mistook BeyondStyle for the retailer
+          and left saying they didn't trust us. The new module, built on the
+          skill's policy data, makes both the seller's policy and BeyondStyle's
+          role clear through interface and UX copy design. Weighing tradeoffs, I
+          chose short bullets over full descriptions for a quicker scan, kept
+          the coupon separate from the call to action to focus the module on
+          trust over promotion, and displayed the seller’s name in the CTA only
+          for shortlisted sellers, where it adds trust.
+        </p>
+      </div>
+    </section>
+
+    <div class="figure-large prompt-module prompt-module--check-second prompt-module--tall mx-auto">
+      <div class="prompt-text">
+        <p class="prompt-title">Design tradeoffs in building seller trust</p>
+        <div class="prompt-accordion">
+          <div class="prompt-item is-open">
+            <button
+              class="prompt-trigger"
+              aria-expanded="true"
+              aria-controls="trust-answer-a"
+            >
+              <span class="prompt-chevron" aria-hidden="true">&gt;</span>
+              <span>CTA Copy</span>
+            </button>
+            <div class="prompt-answer" id="trust-answer-a">
+              <ul>
+                <li>“Shop Now” keeps the action simple</li>
+                <li>
+                  “Shop from [merchant]” works better for shortlisted sellers,
+                  while emphasizing an unfamiliar merchant could hurt trust
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <button
+              class="prompt-trigger"
+              aria-expanded="false"
+              aria-controls="trust-answer-b"
+            >
+              <span class="prompt-chevron" aria-hidden="true">&gt;</span>
+              <span>Description density</span>
+            </button>
+            <div class="prompt-answer" id="trust-answer-b">
+              <ul>
+                <li>Full description for more transparency</li>
+                <li>Short bullets for faster scan</li>
+              </ul>
+            </div>
+          </div>
+          <div class="prompt-item">
+            <button
+              class="prompt-trigger"
+              aria-expanded="false"
+              aria-controls="trust-answer-c"
+            >
+              <span class="prompt-chevron" aria-hidden="true">&gt;</span>
+              <span>Coupon proximity</span>
+            </button>
+            <div class="prompt-answer" id="trust-answer-c">
+              <ul>
+                <li>Near CTA to bring action close to decision point</li>
+                <li>Separate for clearer focus on trust instead of promotion</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="prompt-media">
+        <div class="prompt-compare prompt-compare-labels">
+          <p>Iteration</p>
+          <p>Final</p>
+        </div>
+        <div class="prompt-image prompt-compare is-active">
+          <figure>
+            <figcaption>Draft</figcaption>
+            <img
+              src="/images/beyond-style/bs-1-a.png"
+              alt="Draft product page with a “Shop from” call to action"
+              loading="lazy"
+              width="701"
+              height="1448"
+            />
+          </figure>
+          <figure>
+            <figcaption>Final</figcaption>
+            <img
+              src="/images/beyond-style/bs-1-b.png"
+              alt="Final product page with the revised call to action"
+              loading="lazy"
+              width="701"
+              height="1355"
+            />
+          </figure>
+        </div>
+        <div class="prompt-image prompt-compare">
+          <figure>
+            <figcaption>Draft</figcaption>
+            <img
+              src="/images/beyond-style/bs-2-a.png"
+              alt="Draft seller policy module with full shipping and return descriptions"
+              loading="lazy"
+              width="701"
+              height="1605"
+            />
+          </figure>
+          <figure>
+            <figcaption>Final</figcaption>
+            <img
+              src="/images/beyond-style/bs-2-b.png"
+              alt="Final seller policy module with short, scannable policy lines"
+              loading="lazy"
+              width="701"
+              height="1355"
+            />
+          </figure>
+        </div>
+        <div class="prompt-image prompt-compare">
+          <figure>
+            <figcaption>Draft</figcaption>
+            <img
+              src="/images/beyond-style/bs-3-a.png"
+              alt="Draft product page with the coupon placement under review"
+              loading="lazy"
+              width="701"
+              height="1448"
+            />
+          </figure>
+          <figure>
+            <figcaption>Final</figcaption>
+            <img
+              src="/images/beyond-style/bs-3-b.png"
+              alt="Final product page with the chosen coupon placement"
+              loading="lazy"
+              width="701"
+              height="1355"
+            />
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <!-- Capability 3: Comparison -->
+    <section class="section-start mt-20 mb-12">
+      <div class="line"></div>
+      <h3>Capability 3</h3>
+      <h4>How does it compare to my other options?</h4>
+      <div>
+        <p>
+          The page's existing similar-items module had 0.4% engagement and a
+          near-zero click-through rate. I hypothesized that it showed
+          alternatives without giving any compelling reasons to choose one.
+          Using the same data from the agentic skill, I redesigned the module
+          with policy and deal tags, so shoppers could compare more than price.
+          Weighing a table against a list, I chose the list format for a more
+          prominent CTA, lower interaction cost on mobile, and better SEO
+          readability.
+        </p>
+      </div>
+    </section>
+
+    <div class="figure-large figure-pair view-group mx-auto">
+      <div class="view-frame">
+        <div class="view-toggle" role="group" aria-label="Screen size">
+          <button data-view="0" aria-pressed="true">Desktop</button>
+          <span aria-hidden="true">/</span>
+          <button data-view="1" aria-pressed="false">Mobile</button>
+        </div>
+        <div class="prompt-media" style="--prompt-media-ratio: 2940 / 2100;">
+          <img
+            class="prompt-image is-active"
+            src="/images/beyond-style/bs-compare-1-a.png"
+            alt="Comparison module as a table on desktop"
+            loading="lazy"
+            width="2940"
+            height="2100"
+          />
+          <img
+            class="prompt-image"
+            src="/images/beyond-style/bs-compare-1-b.png"
+            alt="Comparison module as a table on mobile"
+            loading="lazy"
+            width="2940"
+            height="2100"
+          />
+        </div>
+      </div>
+      <div class="view-frame">
+        <div class="view-toggle" role="group" aria-label="Screen size">
+          <button data-view="0" aria-pressed="true">Desktop</button>
+          <span aria-hidden="true">/</span>
+          <button data-view="1" aria-pressed="false">Mobile</button>
+        </div>
+        <div class="prompt-media" style="--prompt-media-ratio: 2940 / 2100;">
+          <img
+            class="prompt-image is-active"
+            src="/images/beyond-style/bs-compare-2-a.png"
+            alt="Comparison module as a list on desktop"
+            loading="lazy"
+            width="2940"
+            height="2100"
+          />
+          <img
+            class="prompt-image"
+            src="/images/beyond-style/bs-compare-2-b.png"
+            alt="Comparison module as a list on mobile"
+            loading="lazy"
+            width="2940"
+            height="2100"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Outcome -->
+    <section class="result my-20">
+      <div class="line"></div>
+      <h3>Outcome</h3>
+      <ul class="text-gallery grid grid-cols-1 gap-x-20 gap-y-4 md:gap-y-10 md:grid-cols-2">
+        <div class="text-gallery-item">
+          <div class="result-item">
+            <div class="result-highlight">3.8% → 5.5%</div>
+            <p>click-through rate on the Product Detail Page</p>
+          </div>
+        </div>
+        <div class="text-gallery-item">
+          <div class="result-item">
+            <div class="result-highlight">32%</div>
+            <p>increase in session length</p>
+          </div>
+        </div>
+        <div class="text-gallery-item">
+          <div class="result-item">
+            <div class="result-highlight">27%</div>
+            <p>increase in average order value</p>
+          </div>
+        </div>
+      </ul>
+    </section>
+
+    <!-- Reflection -->
+    <section class="section-start my-20">
+      <div class="line"></div>
+      <h3>Reflection</h3>
+      <div>
+        <h4 class="mb-2">Design the conditions before the screens</h4>
+        <p class="mb-12">
+          My most important decisions happened before I designed user-facing
+          interface, such as which product data the model could use, how to
+          balance output confidence and accuracy, and how to handle unhappy
+          paths.
+        </p>
+        <h4 class="mb-2">
+          Creativity and research build confidence in different ways
+        </h4>
+        <p class="mb-12">
+          Generated text conveyed researched policies well but stayed generic as
+          styling advice. As the user-facing layer, creativity earned far more
+          attention once paired with relevant product listings.
+        </p>
+      </div>
+    </section>
+
+    <!-- Next -->
+    <section class="w-full flex flex-col items-center my-36">
+      <p class="text-next-part">Continue to BJC HealthCare</p>
+      <a
+        href="/projects/bjc-flexible-scheduling"
+        class="link-next-part flex flex-col items-center"
+      >
+        <p>Streamlining shift scheduling for nurses</p>
+        <div class="icon-next-part">
+          <svg
+            width="73"
+            height="78"
+            viewBox="0 0 73 78"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M6.2638 0.995601C7.44843 1.37085 8.10456 2.63539 7.7293 3.82001C3.24583 17.9738 5.63567 27.0421 9.42802 32.7725C13.2936 38.6134 18.8637 41.3612 21.3055 42.3347C21.9657 42.5979 22.6857 42.765 23.5231 42.8896C25.5789 43.1955 29.7003 43.7554 34.2279 44.0739C35.9973 44.1984 37.8007 44.2838 39.5493 44.3059C37.6504 41.7247 35.8399 39.2374 34.2276 36.9495C32.0622 33.8768 30.1936 31.08 28.8984 28.8122C28.2531 27.6822 27.7154 26.624 27.3558 25.6919C27.038 24.8679 26.6925 23.7406 26.8913 22.658C27.0076 22.0241 27.3299 21.3136 28.011 20.7931C28.66 20.297 29.3849 20.1657 29.9496 20.1582C30.9929 20.1444 32.1277 20.5449 33.1941 21.0315C35.4354 22.0542 38.6714 24.0858 43.066 27.2297C47.0895 30.1082 50.0355 32.6044 52.0505 34.7808C54.0179 36.9057 55.3241 38.9642 55.6238 40.9755C55.7815 42.0343 55.6574 43.0721 55.2147 44.0262C54.7796 44.964 54.0978 45.6905 53.3359 46.2469C51.9078 47.2896 49.9974 47.8814 48.0514 48.2391C49.6981 50.4662 51.3545 52.7142 52.9677 54.9371C56.5799 59.9143 59.9909 64.7857 62.4384 68.8571L67.6622 54.5142C68.0875 53.3466 69.3788 52.7448 70.5464 53.1701C71.714 53.5953 72.3158 54.8866 71.8905 56.0542L64.9606 75.0815C64.5353 76.2491 63.244 76.8509 62.0764 76.4256L43.0491 69.4957C41.8815 69.0704 41.2797 67.7792 41.705 66.6116C42.1302 65.4439 43.4215 64.8421 44.5891 65.2674L57.9446 70.1316C55.6977 66.5144 52.6665 62.1834 49.3258 57.5802C47.2857 54.7692 45.1338 51.8612 43.0087 48.9896C42.9537 48.9153 42.8986 48.8409 42.8436 48.7666C39.9176 48.8807 36.7954 48.7657 33.9121 48.5628C29.225 48.2331 24.9782 47.6556 22.8608 47.3406C21.8267 47.1867 20.7363 46.9522 19.639 46.5147C16.7878 45.378 10.2583 42.1809 5.67538 35.256C1.01925 28.2204 -1.38833 17.7017 3.43939 2.4611C3.81464 1.27648 5.07918 0.620349 6.2638 0.995601ZM45.0019 44.1174C45.7392 44.0465 46.4406 43.9546 47.096 43.8388C48.8703 43.5254 50.0426 43.0796 50.6822 42.6126C50.9752 42.3987 51.0873 42.2301 51.1327 42.1322C51.1705 42.0507 51.2137 41.9123 51.1729 41.6386C51.0755 40.985 50.5221 39.7536 48.7485 37.838C47.0225 35.9738 44.3463 33.6787 40.4477 30.8896C36.7606 28.2518 34.0946 26.5516 32.2604 25.5869C32.4215 25.8942 32.6032 26.2254 32.806 26.5805C33.9914 28.6559 35.7589 31.3106 37.906 34.3573C40.0282 37.3688 42.4623 40.6819 45.0019 44.1174Z"
+              fill="currentColor"
+            ></path>
+          </svg>
+        </div>
+      </a>
+    </section>
+  </div>
+</ProjectLayout>
+
+<script>
+  const AUTO_ADVANCE_MS = 5500;
+
+  function slideTo(images: Element[], index: number) {
+    // Jump the incoming image back to its start on the right without animating
+    const incoming = images[index];
+    incoming?.classList.add("is-resetting");
+    incoming?.classList.remove("is-leaving");
+    incoming?.getBoundingClientRect();
+    incoming?.classList.remove("is-resetting");
+
+    images.forEach((image, i) => {
+      const active = i === index;
+      if (!active && image.classList.contains("is-active")) {
+        image.classList.add("is-leaving");
+      }
+      image.classList.toggle("is-active", active);
+    });
+  }
+
+  // Advance while in view, and restart the wait after any interaction
+  function watchAutoAdvance(
+    root: Element,
+    {
+      count,
+      getIndex,
+      goTo,
+      signal,
+    }: {
+      count: number;
+      getIndex: () => number;
+      goTo: (index: number) => void;
+      signal: AbortSignal;
+    },
+  ) {
+    if (count < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let timer = 0;
+    let inView = false;
+
+    const clear = () => {
+      window.clearTimeout(timer);
+      timer = 0;
+    };
+
+    const schedule = () => {
+      clear();
+      if (!inView || signal.aborted) return;
+      timer = window.setTimeout(() => {
+        goTo((getIndex() + 1) % count);
+        schedule();
+      }, AUTO_ADVANCE_MS);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        // Any visible part counts; tall modules often never hit a high ratio
+        inView = Boolean(entry?.isIntersecting);
+        if (inView) schedule();
+        else clear();
+      },
+      { threshold: 0 },
+    );
+    observer.observe(root);
+
+    root.addEventListener("pointerdown", schedule, { signal });
+    root.addEventListener("focusin", schedule, { signal });
+    signal.addEventListener(
+      "abort",
+      () => {
+        clear();
+        observer.disconnect();
+      },
+      { once: true },
+    );
+  }
+
+  function setUpInteractiveModules() {
+    const controller = new AbortController();
+    document.addEventListener("astro:before-swap", () => controller.abort(), {
+      once: true,
+    });
+    const { signal } = controller;
+
+    document.querySelectorAll(".prompt-module").forEach((module) => {
+      const accordion = module.querySelector<HTMLElement>(".prompt-accordion");
+      const items = [...module.querySelectorAll(".prompt-item")];
+      const images = [...module.querySelectorAll(".prompt-image")];
+      if (!accordion || items.length === 0) return;
+
+      const getIndex = () =>
+        Math.max(
+          0,
+          items.findIndex((item) => item.classList.contains("is-open")),
+        );
+
+      const goTo = (index: number) => {
+        if (index === getIndex()) return;
+        items.forEach((item, i) => {
+          const open = i === index;
+          item.classList.toggle("is-open", open);
+          item
+            .querySelector(".prompt-trigger")
+            ?.setAttribute("aria-expanded", String(open));
+        });
+        slideTo(images, index);
+      };
+
+      // Reserve the tallest open state so the panel doesn't resize per answer
+      const reserveHeight = () => {
+        const current = getIndex();
+        accordion.classList.add("is-measuring");
+        accordion.style.minHeight = "";
+        let tallest = 0;
+        items.forEach((_, i) => {
+          items.forEach((item, j) => item.classList.toggle("is-open", i === j));
+          tallest = Math.max(tallest, accordion.offsetHeight);
+        });
+        items.forEach((item, j) =>
+          item.classList.toggle("is-open", j === current),
+        );
+        accordion.style.minHeight = `${tallest}px`;
+        accordion.offsetHeight;
+        accordion.classList.remove("is-measuring");
+      };
+
+      reserveHeight();
+      document.fonts.ready.then(reserveHeight);
+      window.addEventListener("resize", reserveHeight, { signal });
+
+      items.forEach((item, index) => {
+        item
+          .querySelector(".prompt-trigger")
+          ?.addEventListener("click", () => goTo(index), { signal });
+      });
+
+      watchAutoAdvance(module, {
+        count: items.length,
+        getIndex,
+        goTo,
+        signal,
+      });
+    });
+
+    document.querySelectorAll(".view-group").forEach((group) => {
+      const buttons = [...group.querySelectorAll(".view-toggle button")];
+      const frames = [...group.querySelectorAll(".prompt-media")].map(
+        (media) => [...media.querySelectorAll(".prompt-image")],
+      );
+
+      const getIndex = () =>
+        Number(
+          group
+            .querySelector(".view-toggle button[aria-pressed='true']")
+            ?.getAttribute("data-view") ?? 0,
+        );
+
+      const goTo = (view: number) => {
+        if (view === getIndex()) return;
+        buttons.forEach((button) =>
+          button.setAttribute(
+            "aria-pressed",
+            String(Number(button.getAttribute("data-view")) === view),
+          ),
+        );
+        frames.forEach((images) => slideTo(images, view));
+      };
+
+      buttons.forEach((button) => {
+        button.addEventListener(
+          "click",
+          () => goTo(Number(button.getAttribute("data-view"))),
+          { signal },
+        );
+      });
+
+      watchAutoAdvance(group, {
+        count: 2,
+        getIndex,
+        goTo,
+        signal,
+      });
+    });
+  }
+
+  document.addEventListener("astro:page-load", setUpInteractiveModules);
+</script>
+
+<style>
+  /* Matches the footer contact link hover; :global so set:html markup picks it up */
+  :global(.reach-out-link) {
+    position: relative;
+    color: var(--color-text-body);
+    font-weight: 500;
+    border-bottom: solid transparent 1.5px;
+  }
+
+  :global(.reach-out-link)::before {
+    content: "";
+    width: 0;
+    height: var(--underline-height);
+    background: var(--color-accent-secondary);
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    transition: width 0.2s ease-in-out;
+  }
+
+  :global(.reach-out-link:hover) {
+    color: var(--color-text-main);
+    border-bottom-color: transparent;
+  }
+
+  :global(.reach-out-link:hover)::before {
+    width: 100%;
+  }
+
+  .asset-placeholder {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-tertiary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04rem;
+  }
+
+  .tip-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem 3rem;
+    margin-bottom: 2rem;
+  }
+
+  .link-next-part {
+    border-bottom: none;
+  }
+
+  .prompt-module {
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: var(--color-bg-figure);
+  }
+
+  .prompt-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: 1.5rem;
+  }
+
+  .prompt-title {
+    max-width: 26rem;
+    margin: 0;
+    line-height: 1.1;
+    font-family: "LT Cushion";
+    font-weight: 375;
+    font-style: normal;
+    line-height: 1.2;
+    transform: scaleY(1.01);
+    font-size: 2rem;
+    color: var(--color-text-headline);
+    letter-spacing: -0.03rem;
+  }
+
+  .prompt-accordion {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.8rem;
+    max-width: 30rem;
+  }
+
+  .prompt-trigger {
+    display: flex;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.35;
+    text-align: left;
+    color: var(--color-text-main);
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 150ms ease;
+  }
+
+  .prompt-trigger:hover,
+  .prompt-item.is-open .prompt-trigger {
+    opacity: 1;
+  }
+
+  .prompt-item.is-open .prompt-trigger {
+    cursor: default;
+  }
+
+  .prompt-trigger:focus-visible {
+    outline: 1.5px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  .prompt-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 250ms ease;
+  }
+
+  .prompt-item.is-open .prompt-answer {
+    grid-template-rows: 1fr;
+  }
+
+  .prompt-answer > * {
+    overflow: hidden;
+    margin: 0;
+    padding-left: 1.4rem;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--color-accent);
+  }
+
+  /* The gap is content, not padding, so it collapses with the answer and the
+     text is uncovered in place instead of sliding down */
+  .prompt-answer > *::before {
+    content: "";
+    display: block;
+    height: 0.5rem;
+  }
+
+  .prompt-answer li {
+    margin-left: 1rem;
+    list-style: disc;
+  }
+
+  .prompt-answer li + li {
+    margin-top: 0.35rem;
+  }
+
+  .prompt-module--check-second .prompt-answer li:nth-child(2) {
+    position: relative;
+    list-style: none;
+  }
+
+  /* Drawn with a mask rather than ::marker content, which Safari ignores */
+  .prompt-module--check-second .prompt-answer li:nth-child(2)::before {
+    content: "";
+    position: absolute;
+    top: 0.3em;
+    left: -1.05em;
+    width: 0.75em;
+    height: 0.75em;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.5L10 3' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.5L10 3' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
+  .prompt-accordion.is-measuring .prompt-answer {
+    transition: none;
+  }
+
+  .prompt-media {
+    --prompt-slide: 1rem;
+    display: grid;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: var(--prompt-media-ratio, 659 / 487);
+  }
+
+  .prompt-module--tall {
+    --prompt-media-ratio: 659 / 600;
+  }
+
+  .view-frame {
+    position: relative;
+    background-color: var(--color-bg-figure);
+  }
+
+  /* The backdrop stays on the frame so images slide over a still background */
+  .view-frame .prompt-media .prompt-image {
+    background-color: transparent;
+  }
+
+  .view-toggle {
+    position: absolute;
+    top: 3%;
+    left: 50%;
+    z-index: 1;
+    display: flex;
+    gap: 0.4rem;
+    transform: translateX(-50%);
+    font-size: 0.9rem;
+    color: var(--color-text-tertiary);
+  }
+
+  .view-toggle button {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition: color 150ms ease;
+  }
+
+  .view-toggle button:hover,
+  .view-toggle button[aria-pressed="true"] {
+    color: var(--color-text-main);
+  }
+
+  .view-toggle button[aria-pressed="true"] {
+    cursor: default;
+  }
+
+  .view-toggle button:focus-visible {
+    outline: 1.5px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 1024px) {
+    .view-frame {
+      overflow: hidden;
+      border-radius: var(--border-radius-reg);
+    }
+  }
+
+  .prompt-media .prompt-image {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    opacity: 0;
+    transform: translateX(var(--prompt-slide));
+    transition:
+      opacity 300ms ease,
+      transform 1000ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  .prompt-media .prompt-image.is-active {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .prompt-media .prompt-image.is-leaving {
+    transform: translateX(calc(-1 * var(--prompt-slide)));
+  }
+
+  .prompt-media .prompt-image.is-resetting {
+    transition: none;
+  }
+
+  .prompt-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.5rem 1.5rem 0;
+  }
+
+  .prompt-compare figure {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .prompt-compare figcaption,
+  .prompt-compare-labels p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--color-text-tertiary);
+    font-weight: 400;
+  }
+
+  /* Labels sit still above the sliding pairs; each pair keeps an invisible
+     copy so its images start at the same height */
+  .prompt-compare figcaption {
+    visibility: hidden;
+  }
+
+  .prompt-media .prompt-compare-labels {
+    grid-area: 1 / 1;
+    align-self: start;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .prompt-compare figure > :not(figcaption) {
+    flex-shrink: 0;
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-reg) var(--border-radius-reg) 0 0;
+    box-shadow: var(--shadow-reg);
+  }
+
+  @media (min-width: 1024px) {
+    .prompt-compare {
+      gap: 2rem;
+      padding: 2rem 2rem 0;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .prompt-module {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      /* border-radius: var(--border-radius-reg); */
+    }
+
+    .prompt-text {
+      padding: 1.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prompt-answer,
+    .prompt-media .prompt-image,
+    .prompt-trigger {
+      transition: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .tip-container {
+      flex-direction: row;
+    }
+
+    .tip-container > * {
+      flex: 1;
+    }
+  }
+</style>

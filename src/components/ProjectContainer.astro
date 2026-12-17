@@ -88,6 +88,9 @@ import ThemeToggle from "./ThemeToggle.astro";
       </div>
     </div>
   </div>
+  <div class="img-wrap" id="about-btn" aria-hidden="true">
+    <img src="/svgs/about-nav.svg" alt="" />
+  </div>
 </div>
 
 <!-- Runs before first paint so the hero doesn't flash before the intro -->
@@ -120,19 +123,18 @@ import ThemeToggle from "./ThemeToggle.astro";
     <ProjectButton
       title="Powering generative capabilities for fashion e-commerce"
       description="BorderX Lab"
-      scopes={["Growth Experiment", "Agentic Commerce"]}
+      scopes={["AI Products and Features", "Growth Experiment"]}
       mediaType="image"
-      imgPath="../assets/images/bxl-cover-main.jpg"
+      imgPath="../assets/images/bs-cover-main.png"
+      href="/projects/beyond-style"
       altText="Cover image for the BorderX Lab project"
-      comingSoon
     />
     <ProjectButton
       title="Streamliming shift scheduling for nurses"
       description="BJC HealthCare"
       scopes={[
-        "Enterprise internal tool",
-        "Multi-platform",
-        "End-to-end prototyping",
+        "Enterprise",
+        "Product Ecosystem",
       ]}
       href="/projects/bjc-flexible-scheduling"
       mediaType="image"
@@ -142,7 +144,7 @@ import ThemeToggle from "./ThemeToggle.astro";
     <ProjectButton
       title="What nurses need to work virtually"
       description="BJC HealthCare"
-      scopes={["User Research", "Task Anlysis", "Data Analysis"]}
+      scopes={["Enterprise", "User Research"]}
       href="/projects/bjc-virtual-nursing"
       mediaType="image"
       imgPath="../assets/images/bjc-cover-main-sq.jpg"
@@ -151,7 +153,7 @@ import ThemeToggle from "./ThemeToggle.astro";
     <ProjectButton
       title="Personalizing virtual assistant demos"
       description="Rulai, Inc."
-      scopes={["B2B SaaS", "Conversation Design", "Demo Customization"]}
+      scopes={["B2B SaaS", "Conversation Design"]}
       href="/projects/rulai"
       mediaType="image"
       imgPath="../assets/images/rulai-cover-sq.jpg"
@@ -197,6 +199,8 @@ import ThemeToggle from "./ThemeToggle.astro";
 </div> -->
 
 <script>
+  import { navigate } from "astro:transitions/client";
+
   document.addEventListener("astro:page-load", () => {
     //Cursor following effect for hero section
     function navHoverEffect(buttonId, targetId) {
@@ -214,8 +218,6 @@ import ThemeToggle from "./ThemeToggle.astro";
         target.style.transition =
           "filter 200ms ease-out, visibility 100ms linear, opacity 200ms linear";
         target.style.filter = "saturate(0%) contrast(50%)";
-        button.style.transform = "translate(0, 0)";
-        button.style.transition = "transform 400ms ease-out";
         target.style.opacity = "0";
 
         button.addEventListener("mouseenter", () => {
@@ -275,8 +277,12 @@ import ThemeToggle from "./ThemeToggle.astro";
       attributeFilter: ["class"],
     });
 
-    navHoverEffect("#profile-img", "#about-btn");
+    navHoverEffect(".hero-right-side", "#about-btn");
     navHoverEffect("#project-nav", "#project-btn");
+
+    document
+      .querySelector(".hero-right-side")
+      ?.addEventListener("click", () => navigate("/about/"));
   });
 </script>
 
@@ -324,6 +330,7 @@ import ThemeToggle from "./ThemeToggle.astro";
 
   #about-btn {
     width: 10rem;
+    mix-blend-mode: difference;
   }
 
   #hero {
@@ -455,6 +462,7 @@ import ThemeToggle from "./ThemeToggle.astro";
     gap: 1rem;
     order: -1;
     margin-bottom: 4rem;
+    cursor: pointer;
   }
 
   .hero-header-center {

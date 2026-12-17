@@ -4,6 +4,7 @@ import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import Lightbox from "../components/Lightbox.astro";
 import "../styles/global.css";
+import "../styles/project.css";
 
 const {
   projectTitle,
@@ -35,112 +36,260 @@ const {
 
   <body>
     <div class="flex flex-col min-h-screen">
-      <Nav bg="bg-main" showButtons={true}/>
+      <Nav bg="bg-main" showButtons={true} />
       <main class="w-full">
         <!-- Overview -->
-        <div class="project-overview flex flex-col items-left gap-24 my-12 max-w-5xl mx-auto md:flex-row mt-24 mb-12 px-6">
-          <div class="w-full flex flex-col items-left gap-6">
+        <div class="project-overview flex flex-col items-left gap-24 mt-12 md:mt-24 mx-auto md:flex-row px-6">
+          <div class="w-full flex flex-col items-left gap-2">
             <div class="w-full flex flex-col items-left gap-1.5">
-              <h2 class="text-base text-left md:text-lg">{projectDescription}</h2>
-              <h1 class="text-4xl text-left md:text-6xl pb-1">{projectTitle}</h1>
+              <h2 class="text-base text-left">{projectDescription}</h2>
+              <h1 class="text-4xl text-left md:text-5xl pb-1">
+                {projectTitle}
+              </h1>
             </div>
             <div class="tags flex flex-wrap pb-1">
-              {
-                tags.map((tag,index) => (
-                index == (tags.length - 1) ?
-                <span class="mb-1">{tag}</span> : 
-                <span class="mb-1">{tag}</span> <span class="px-2">&#47;</span>
-                ))
-                } 
+              {tags.map((tag, index) =>
+                index == tags.length - 1 ? (
+                  <span class="mb-1">{tag}</span>
+                ) : (
+                  <>
+                    <span class="mb-1">{tag}</span>{" "}
+                    <span class="px-2">&#47;</span>
+                  </>
+                ),
+              )}
             </div>
           </div>
         </div>
 
-        <div
-        class="flex flex-col lg:grid lg:grid-cols-8 items-center"
-        >
-        <div class="col-span-5 flex flex-col">
-          <!-- Slot for cover image -->
+        <!-- Slot for cover image -->
+        <div class="figure-large cover">
           <slot name="cover-img" />
-          <slot />
         </div>
-        <div class="hidden col-span-3 lg:flex flex-col">
-          <h5 class="w-full max-w-2xl px-20">
-            {summary.map((line) => (
-            <p>{line}</p>
-          ))}
-          </h5>
-        </div>
-        </div>
-
 
         <!-- Detail Lists -->
-        <div class="lg:hidden flex flex-col my-20 mx-auto items-center px-6">
-          <h5 class="w-full max-w-2xl">
-            {summary.map((line) => (
-            <p>{line}</p>
-          ))}
-          </h5>        
-        </div>
-
-        <div
-          class="detail-box w-10/12 lg:w-3/4 my-20 md:my-24 mx-auto flex flex-col items-start p-10 lg:px-20 lg:py-16 text-sm"
-        >
-          <!-- <div class="line hidden md:flex"></div> -->
-          <div class={`grid grid-cols-1 w-full md:grid-cols-2 ${detail4Title ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-y-10 gap-x-12`}>
+        <div class="detail-box my-20 md:my-24 mx-auto px-6 flex flex-col items-start text-sm">
+          <div class="grid grid-cols-1 w-full sm:grid-cols-2 gap-y-10 gap-x-12">
             <div class="detail">
-              <div class="detail-title">{detail1Title}</div>
+              <div class="detail-title type-label">
+                <div class="line"></div>
+                <div>{detail1Title}</div>
+              </div>
               <div class="detail-content">
-                {detail1Content.map((content) => <div class="detail-item">{content}</div>)}
+                {detail1Content.map((content) => (
+                  <div class="detail-item type-meta">{content}</div>
+                ))}
               </div>
             </div>
             <div class="detail">
-              <div class="detail-title">{detail2Title}</div>
+              <div class="detail-title type-label">
+                <div class="line"></div>
+                <div>{detail2Title}</div>
+              </div>
               <div class="detail-content">
-                {detail2Content.map((content) => <div class="detail-item">{content}</div>)}
+                {detail2Content.map((content) => (
+                  <div class="detail-item type-meta">{content}</div>
+                ))}
               </div>
             </div>
-            {detail3Title && <div class="detail">
-              <div class="detail-title">{detail3Title}</div>
-              {detail3Content && <div class="detail-content">
-                {detail3Content.map((content) => <div class="detail-item">{content}</div>)}
-              </div>}
-              {!detail4Title && <div class="detail-content flex flex-col items-start gap-1">
-                {
-                  linksURL && linksURL.map((url, index) => (
-                    <a class="detail-item detail-link" href={url} target="_blank" rel="noopener noreferer">
-                      {linksTitle[index]}
-                    </a>
-                  ))
-                }
-              </div>}
-            </div>
-            }
-            {detail4Title && <div class="detail">
-              <div class="detail-title">{detail4Title}</div>
-              {detail4Content && <div class="detail-content">
-                {detail4Content.map((content) => <div class="detail-item">{content}</div>)}
-              </div>}
-              <div class="detail-content flex flex-col items-start gap-1">
-                {
-                  linksURL && linksURL.map((url, index) => (
-                    <a class="detail-item detail-link" href={url} target="_blank" rel="noopener noreferer">
-                      {linksTitle[index]}
-                    </a>
-                  ))
-                }
+            {detail3Title && (
+              <div class="detail">
+                <div class="detail-title type-label">
+                  <div class="line"></div>
+                  <div>{detail3Title}</div>
+                </div>
+                {detail3Content && (
+                  <div class="detail-content">
+                    {detail3Content.map((content) => (
+                      <div class="detail-item type-meta">{content}</div>
+                    ))}
+                  </div>
+                )}
+                {!detail4Title && (
+                  <div class="detail-content flex flex-col items-start gap-1">
+                    {linksURL &&
+                      linksURL.map((url, index) => (
+                        <a
+                          class="detail-item detail-link"
+                          href={url}
+                          target="_blank"
+                          rel="noopener noreferer"
+                        >
+                          {linksTitle[index]}
+                        </a>
+                      ))}
+                  </div>
+                )}
               </div>
-            </div>
-            }
+            )}
+            {detail4Title && (
+              <div class="detail">
+                <div class="detail-title type-label">
+                  <div class="line"></div>
+                  <div>{detail4Title}</div>
+                </div>
+                {detail4Content && (
+                  <div class="detail-content">
+                    {detail4Content.map((content) => (
+                      <div class="detail-item type-meta">{content}</div>
+                    ))}
+                  </div>
+                )}
+                <div class="detail-content flex flex-col items-start gap-1">
+                  {linksURL &&
+                    linksURL.map((url, index) => (
+                      <a
+                        class="detail-item detail-link"
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferer"
+                      >
+                        {linksTitle[index]}
+                      </a>
+                    ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
-
+        <section class="summary section-start mx-auto mt-16 md:mt-20 px-6">
+          <div class="line"></div>
+          <h3>Overview</h3>
+          {summary.map((line, index) => (
+            <p class:list={[{ "summary-lead": index === 0 }]} set:html={line} />
+          ))}
+        </section>
         <!-- Slot for project content -->
         <slot name="content" />
         <slot />
-        
+
         <Footer />
-        <script></script>
+        <script>
+          let iconMarkup: Promise<string> | undefined;
+
+          async function setUpNextFollower() {
+            const titles = [
+              ...document.querySelectorAll<HTMLElement>("main section h3"),
+            ];
+            if (titles.length < 2) return;
+            iconMarkup ??= fetch("/svgs/projects-nav-hollow.svg").then((res) =>
+              res.text(),
+            );
+            const svg = await iconMarkup;
+            const reduceMotion = window.matchMedia(
+              "(prefers-reduced-motion: reduce)",
+            ).matches;
+
+            const follower = document.createElement("div");
+            follower.className = "h3-follower";
+            follower.setAttribute("aria-hidden", "true");
+            const icon = document.createElement("span");
+            icon.className = "h3-follower-icon";
+            icon.innerHTML = svg;
+            const label = document.createElement("span");
+            follower.append(icon, label);
+            document.body.append(follower);
+
+            let hideTimer: number | undefined;
+            let pointer = { x: 0, y: 0 };
+            const nextFor = new Map<Element, HTMLElement>();
+
+            const moveTo = (x: number, y: number) => {
+              pointer = { x, y };
+              follower.style.transform = `translate(${x + 12}px, ${y - 8}px) translateY(-100%)`;
+            };
+            const open = (nextTitle: HTMLElement) => {
+              window.clearTimeout(hideTimer);
+              label.textContent = `Next: ${nextTitle.textContent?.trim()}`;
+              follower.classList.add("is-open");
+            };
+            // Short delay so crossing the gap between the line and the h3 doesn't blink the follower
+            const close = () => {
+              hideTimer = window.setTimeout(
+                () => follower.classList.remove("is-open"),
+                60,
+              );
+            };
+
+            // Scrolling moves content under a still cursor without firing pointerleave, so re-check what's under it
+            const controller = new AbortController();
+            let hasMouse = false;
+            document.addEventListener(
+              "pointermove",
+              (event) => {
+                if (event.pointerType !== "mouse") return;
+                hasMouse = true;
+                pointer = { x: event.clientX, y: event.clientY };
+              },
+              { passive: true, signal: controller.signal },
+            );
+            document.documentElement.addEventListener(
+              "mouseleave",
+              () => {
+                hasMouse = false;
+                follower.classList.remove("is-open");
+              },
+              { signal: controller.signal },
+            );
+            window.addEventListener(
+              "scroll",
+              () => {
+                if (!hasMouse) return;
+                const zone = document
+                  .elementFromPoint(pointer.x, pointer.y)
+                  ?.closest(".has-next");
+                const next = zone && nextFor.get(zone);
+                if (next) {
+                  moveTo(pointer.x, pointer.y);
+                  open(next);
+                } else {
+                  follower.classList.remove("is-open");
+                }
+              },
+              { passive: true, signal: controller.signal },
+            );
+            document.addEventListener(
+              "astro:before-swap",
+              () => controller.abort(),
+              { once: true },
+            );
+
+            titles.slice(0, -1).forEach((title, index) => {
+              const next = titles[index + 1];
+              const line = title.previousElementSibling?.classList.contains(
+                "line",
+              )
+                ? (title.previousElementSibling as HTMLElement)
+                : null;
+
+              [title, line].forEach((zone) => {
+                if (!zone) return;
+                zone.classList.add("has-next");
+                nextFor.set(zone, next);
+                zone.addEventListener("pointerenter", (event) => {
+                  if (event.pointerType !== "mouse") return;
+                  hasMouse = true;
+                  moveTo(event.clientX, event.clientY);
+                  open(next);
+                });
+                zone.addEventListener("pointermove", (event) =>
+                  moveTo(event.clientX, event.clientY),
+                );
+                zone.addEventListener("pointerleave", close);
+                zone.addEventListener("click", () => {
+                  // Only jump when the follower was shown, so taps on touch screens leave headings inert
+                  if (!follower.classList.contains("is-open")) return;
+                  follower.classList.remove("is-open");
+                  next.scrollIntoView({
+                    behavior: reduceMotion ? "auto" : "smooth",
+                  });
+                });
+              });
+            });
+          }
+
+          document.addEventListener("astro:page-load", setUpNextFollower);
+        </script>
       </main>
     </div>
     <Lightbox />
@@ -149,7 +298,46 @@ const {
   <style>
     main {
       background-color: var(--color-bg-main);
+      color: var(--color-text-body);
       font-family: "Figtree";
+      letter-spacing: -0.01rem;
+      font-weight: 450;
+      container-type: inline-size;
+    }
+
+    /* content-box keeps the px-6 padding outside the max width, so the text lines up with the sections below */
+    .project-overview,
+    .summary,
+    .detail-box {
+      max-width: var(--content-max-width);
+      box-sizing: content-box;
+    }
+
+    .summary p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Both sides need it: the two margins collapse and the larger one wins */
+    main .project-overview {
+      margin-bottom: var(--cover-gap);
+    }
+
+    main .cover {
+      margin-top: var(--cover-gap);
+    }
+
+    .cover :global(img),
+    .cover :global(video) {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @media (min-width: 1024px) {
+      /* .cover :global(img),
+      .cover :global(video) {
+        border-radius: var(--border-radius-reg);
+      } */
     }
 
     h1 {
@@ -164,13 +352,12 @@ const {
 
     h2 {
       line-height: 1.35;
-      font-weight: 500;
+      font-weight: 450;
       color: var(--color-text-tertiary);
-
     }
 
     p {
-      letter-spacing: -0.015rem;
+      letter-spacing: -0.02rem;
     }
 
     a.detail-item {
@@ -188,7 +375,7 @@ const {
     }
 
     .tags {
-      color:var(--color-text-secondary);
+      color: var(--color-text-secondary);
       text-transform: capitalize;
       transform: scaleY(1);
       transform-origin: 0 0;
@@ -202,36 +389,5 @@ const {
     .tags span {
       letter-spacing: -0.01rem;
     }
-
-    .detail-box {
-      border: 1.5px solid var(--color-border-secondary);
-    }
-
-    .detail-title {
-      font-family: "Figtree";
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--color-text-main);
-      text-transform: uppercase;
-      padding-bottom: 0.6rem;
-    }
-
-    .detail-item {
-      color: var(--color-text-secondary);
-      margin-bottom: 0.15rem;
-      padding-bottom: 0.15rem;
-      line-height: 1.4;
-    }
-
-    .line {
-      width: 26px;
-      border-bottom: 1.5px solid var(--color-border-secondary);
-    }
-
-    @media (min-width: 768px) {
-      .detail-title {
-      padding-bottom: 0.8rem;
-    }
-  }
   </style>
 </html>
