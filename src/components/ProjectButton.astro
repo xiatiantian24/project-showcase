@@ -255,6 +255,26 @@ if (mediaType === "image" && !images[imgPath]) {
     width: 100%;
     aspect-ratio: 585/382;
     object-fit: cover;
+    /* Rest state matches Vegas burn-in end values */
+    filter: contrast(90%) saturate(90%);
+    transition: filter 450ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  /*
+   * Hover burn, after the alexsandll.com / Vegas "burn" transition:
+   * contrast(1000%) saturate(1000%) → dialed back for a sustained hover.
+   */
+  @media (hover: hover) {
+    .button-wrap:hover > a .media-content,
+    .button-wrap:focus-within > a .media-content {
+      filter: contrast(100%) saturate(100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .media-content {
+      transition: none;
+    }
   }
 
   a,

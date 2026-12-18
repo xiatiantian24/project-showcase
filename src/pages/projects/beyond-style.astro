@@ -252,11 +252,13 @@ import cover from "../../assets/images/bs-cover-main.png";
           <div class="figure-video-frame">
             <video
               src="/images/beyond-style/bs-tryon-b.mp4"
+              width="1248"
+              height="720"
               autoplay
               loop
               muted
               playsinline
-              preload="metadata"
+              preload="auto"
             ></video>
           </div>
         </div>
@@ -482,67 +484,133 @@ import cover from "../../assets/images/bs-cover-main.png";
         <div class="prompt-image prompt-compare is-active">
           <figure>
             <figcaption>Draft</figcaption>
-            <img
-              src="/images/beyond-style/bs-1-a.png"
-              alt="Draft product page with a “Shop from” call to action"
-              loading="lazy"
-              width="701"
-              height="1448"
-            />
+            <div class="prompt-hover">
+              <img
+                src="/images/beyond-style/bs-1-a.png"
+                alt="Draft product page with a “Shop from” call to action"
+                loading="lazy"
+                width="701"
+                height="1448"
+              />
+              <img
+                class="prompt-hover-alt"
+                src="/images/beyond-style/bs-1-a-hover.png"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                width="701"
+                height="1448"
+              />
+            </div>
           </figure>
           <figure>
             <figcaption>Final</figcaption>
-            <img
-              src="/images/beyond-style/bs-1-b.png"
-              alt="Final product page with the revised call to action"
-              loading="lazy"
-              width="701"
-              height="1355"
-            />
+            <div class="prompt-hover">
+              <img
+                src="/images/beyond-style/bs-1-b.png"
+                alt="Final product page with the revised call to action"
+                loading="lazy"
+                width="701"
+                height="1355"
+              />
+              <img
+                class="prompt-hover-alt"
+                src="/images/beyond-style/bs-1-b-hover.png"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                width="701"
+                height="1355"
+              />
+            </div>
           </figure>
         </div>
         <div class="prompt-image prompt-compare">
           <figure>
             <figcaption>Draft</figcaption>
-            <img
-              src="/images/beyond-style/bs-2-a.png"
-              alt="Draft seller policy module with full shipping and return descriptions"
-              loading="lazy"
-              width="701"
-              height="1605"
-            />
+            <div class="prompt-hover">
+              <img
+                src="/images/beyond-style/bs-2-a.png"
+                alt="Draft seller policy module with full shipping and return descriptions"
+                loading="lazy"
+                width="701"
+                height="1605"
+              />
+              <img
+                class="prompt-hover-alt"
+                src="/images/beyond-style/bs-2-a-hover.png"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                width="701"
+                height="1605"
+              />
+            </div>
           </figure>
           <figure>
             <figcaption>Final</figcaption>
-            <img
-              src="/images/beyond-style/bs-2-b.png"
-              alt="Final seller policy module with short, scannable policy lines"
-              loading="lazy"
-              width="701"
-              height="1355"
-            />
+            <div class="prompt-hover">
+              <img
+                src="/images/beyond-style/bs-2-b.png"
+                alt="Final seller policy module with short, scannable policy lines"
+                loading="lazy"
+                width="701"
+                height="1355"
+              />
+              <img
+                class="prompt-hover-alt"
+                src="/images/beyond-style/bs-2-b-hover.png"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                width="701"
+                height="1355"
+              />
+            </div>
           </figure>
         </div>
         <div class="prompt-image prompt-compare">
           <figure>
             <figcaption>Draft</figcaption>
-            <img
-              src="/images/beyond-style/bs-3-a.png"
-              alt="Draft product page with the coupon placement under review"
-              loading="lazy"
-              width="701"
-              height="1448"
-            />
+            <div class="prompt-hover">
+              <img
+                src="/images/beyond-style/bs-3-a.png"
+                alt="Draft product page with the coupon placement under review"
+                loading="lazy"
+                width="701"
+                height="1448"
+              />
+              <img
+                class="prompt-hover-alt"
+                src="/images/beyond-style/bs-3-a-hover.png"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                width="701"
+                height="1448"
+              />
+            </div>
           </figure>
           <figure>
             <figcaption>Final</figcaption>
-            <img
-              src="/images/beyond-style/bs-3-b.png"
-              alt="Final product page with the chosen coupon placement"
-              loading="lazy"
-              width="701"
-              height="1355"
-            />
+            <div class="prompt-hover">
+              <img
+                src="/images/beyond-style/bs-3-b.png"
+                alt="Final product page with the chosen coupon placement"
+                loading="lazy"
+                width="701"
+                height="1355"
+              />
+              <img
+                class="prompt-hover-alt"
+                src="/images/beyond-style/bs-3-b-hover.png"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                width="701"
+                height="1355"
+              />
+            </div>
           </figure>
         </div>
       </div>
@@ -1140,6 +1208,9 @@ import cover from "../../assets/images/bs-cover-main.png";
     object-fit: cover;
     border-radius: 0;
     opacity: 0;
+    /* Inactive stacked slides stay in the hit-test tree at opacity 0 and
+       steal hover from the visible pair — only the active slide receives. */
+    pointer-events: none;
     transform: translateX(var(--prompt-slide));
     transition:
       opacity 300ms ease,
@@ -1149,6 +1220,7 @@ import cover from "../../assets/images/bs-cover-main.png";
   .prompt-media .prompt-image.is-active {
     opacity: 1;
     transform: translateX(0);
+    pointer-events: auto;
   }
 
   .prompt-media .prompt-image.is-leaving {
@@ -1206,6 +1278,36 @@ import cover from "../../assets/images/bs-cover-main.png";
     box-shadow: var(--shadow-reg);
   }
 
+  .prompt-hover {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    cursor: inherit;
+  }
+
+  .prompt-hover img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .prompt-hover-alt {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  @media (hover: hover) {
+    .prompt-hover:hover .prompt-hover-alt {
+      opacity: 1;
+    }
+  }
+
   @media (min-width: 1024px) {
     .prompt-compare {
       gap: 2rem;
@@ -1227,7 +1329,8 @@ import cover from "../../assets/images/bs-cover-main.png";
   @media (prefers-reduced-motion: reduce) {
     .prompt-answer,
     .prompt-media .prompt-image,
-    .prompt-trigger {
+    .prompt-trigger,
+    .prompt-hover-alt {
       transition: none;
     }
   }

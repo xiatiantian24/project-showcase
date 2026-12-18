@@ -426,17 +426,21 @@ video {
   background-color: var(--color-bg-figure);
 }
 
-/* Shadow lives on the frame because the video's clip-path would cut it off */
+/* box-shadow (not filter) — filter on a video ancestor can make the
+   video paint invisible in Chromium while still reporting as playing. */
 .figure-video-frame {
-  max-width: 100%;
+  width: 100%;
   max-height: 100%;
-  filter: var(--shadow-reg-drop);
+  border-radius: 0.5rem;
+  box-shadow: var(--shadow-reg);
 }
 
-/* Exports often carry a dark edge row; the inset hides it */
+/* Exports often carry a dark edge row; the inset hides it.
+   width:100% reserves space before metadata loads (avoids empty grey box). */
 .figure-video video {
   display: block;
-  max-width: 100%;
+  width: 100%;
+  height: auto;
   clip-path: inset(1px round 0.5rem);
 }
 
