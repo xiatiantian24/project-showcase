@@ -2,26 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  /* Hide scrollbar for Chrome, Safari and Opera */
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  /* Hide scrollbar for IE, Edge and Firefox */
-  .no-scrollbar {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
-  }
-
-  .shadow-reg {
-    box-shadow: var(--shadow-reg);
-  }
-
-  .shadow-reg-drop {
-    filter: var(--shadow-reg-drop);
-  }
-}
-
 :root,
 :root.light {
   scroll-padding-top: 12rem;
@@ -34,7 +14,6 @@
   --color-text-highlight: rgba(24, 24, 24, 1);
   --color-bg-main: rgba(252, 251, 248, 1);
   --color-bg-secondary: rgba(244, 241, 233, 1);
-  --color-bg-white: rgba(255, 255, 255, 1);
   --color-bg-figure: #f5f5f3;
   --color-border-main: rgba(99, 99, 99, 1);
   --color-border-secondary: #E2E1DB;
@@ -51,8 +30,6 @@
   --border-radius-reg: 0.25rem;
   --figure-scale: 0.9;
   --shadow-reg: 4.436px 4.436px 17.745px -0.887px rgba(0, 0, 0, 0.04);
-  /* For clipped elements, where box-shadow gets cut off; drop-shadow has no spread */
-  --shadow-reg-drop: drop-shadow(4.436px 4.436px 8.87px rgba(0, 0, 0, 0.04));
 }
 
 @media (min-width: 1024px) {

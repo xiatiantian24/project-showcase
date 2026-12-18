@@ -443,8 +443,3 @@ video {
   height: auto;
   clip-path: inset(1px round 0.5rem);
 }
-
-@media (min-width: 1024px) {
-  .figure-video {
-  }
-}

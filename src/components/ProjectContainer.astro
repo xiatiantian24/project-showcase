@@ -1,6 +1,5 @@
 ---
 import ProjectButton from "../components/ProjectButton.astro";
-import ThemeToggle from "./ThemeToggle.astro";
 ---
 
 <div class="w-full px-4 py-4" id="hero">
@@ -282,7 +281,6 @@ import ThemeToggle from "./ThemeToggle.astro";
     });
 
     navHoverEffect(".hero-right-side", "#about-btn");
-    navHoverEffect("#project-nav", "#project-btn");
 
     document
       .querySelector(".hero-right-side")
@@ -389,38 +387,6 @@ import ThemeToggle from "./ThemeToggle.astro";
     }
   }
 
-  @keyframes hero-flicker {
-    0% {
-      opacity: 0;
-    }
-    12% {
-      opacity: 0.6;
-      transform: translateX(-2px);
-    }
-    20% {
-      opacity: 0;
-      transform: none;
-    }
-    38% {
-      opacity: 0.8;
-    }
-    46% {
-      opacity: 0.15;
-      transform: translateX(1px);
-    }
-    64% {
-      opacity: 1;
-      transform: none;
-    }
-    72% {
-      opacity: 0.4;
-    }
-    84%,
-    100% {
-      opacity: 1;
-    }
-  }
-
   .hero-grain {
     position: fixed;
     inset: -50%;
@@ -494,29 +460,6 @@ import ThemeToggle from "./ThemeToggle.astro";
     order: -1;
     margin-bottom: 4rem;
     cursor: pointer;
-  }
-
-  .hero-header-center {
-    margin-bottom: 4rem;
-  }
-
-  .hero-header-text {
-    font-family: "Figtree";
-    font-size: 0.9rem;
-    line-height: 1.4;
-    font-weight: 600;
-    color: var(--color-accent);
-  }
-
-  #hero-role {
-    text-transform: uppercase;
-  }
-
-  #hero-location {
-    font-size: 0.85rem;
-    font-weight: 350;
-    color: var(--color-text-main);
-    margin-top: 0.2rem;
   }
 
   .hero-description {
@@ -613,34 +556,6 @@ import ThemeToggle from "./ThemeToggle.astro";
     color: var(--color-text-tertiary);
     font-weight: 300;
     padding-right: 0.25rem;
-  }
-
-  #project-nav {
-    height: 100%;
-    margin-top: 2rem;
-  }
-
-  #profile-wrap,
-  #profil-wrap:hover,
-  #project-nav,
-  #project-nav:hover {
-    border-bottom: none;
-  }
-
-  #link-to-projects {
-    /* font-family: "TT Fors"; */
-    font-family: "Figtree";
-    text-transform: uppercase;
-    font-weight: 400;
-    font-size: 0.875rem;
-    margin-top: 10vh;
-    border: none;
-  }
-
-  #link-to-projects svg {
-    width: 20px;
-    display: inline;
-    fill: var(--color-text-main);
   }
 
   @media (min-width: 640px) {

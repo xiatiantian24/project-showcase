@@ -1,6 +1,5 @@
 ---
 import type { ImageMetadata } from "astro";
-import { ViewTransitions } from "astro:transitions";
 import { Image } from "astro:assets";
 
 interface Props {
@@ -39,10 +38,6 @@ if (mediaType === "image" && !images[imgPath]) {
   throw new Error(`"${imgPath}" does not exist in glob: "../assets/images/*"`);
 }
 ---
-
-<head>
-  <ViewTransitions />
-</head>
 
 <project-button
   class="button-wrap"
@@ -112,64 +107,10 @@ if (mediaType === "image" && !images[imgPath]) {
   });
 </script>
 
-<script>
-  // Temporarily disabled cursor following effect
-  /*
-  class ProjectButton extends HTMLElement {
-    constructor() {
-      super();
-
-      const button = this.querySelector("a");
-      const target = this.querySelector(".media-wrap") as HTMLElement;
-      const mediaType = this.dataset.mediatype;
-      const mediaContent = target?.querySelector(".media-content");
-
-      // Cursor following effect for project button
-      function follow(e) {
-        if (target) {
-          target.style.left = `${e.pageX + 24}px`;
-          target.style.top = `${e.pageY - window.scrollY - 0.5 * target.scrollHeight}px`;
-        }
-      }
-
-      if (target && mediaContent) {
-        target.style.transition =
-          "filter 400ms ease-out, visibility 100ms linear";
-        target.style.filter = "saturate(0%) contrast(50%)";
-
-        button?.addEventListener("mouseenter", () => {
-          target.style.display = "block";
-          target.style.visibility = "visible";
-          setTimeout(() => {
-            target.style.filter = "saturate(100%) contrast(100%)";
-          }, 1);
-          document.addEventListener("mousemove", follow);
-
-          // If it's a video, ensure it's playing
-          if (mediaType === "video") {
-            (mediaContent as HTMLVideoElement).play();
-          }
-        });
-
-        button?.addEventListener("mouseleave", () => {
-          target.style.visibility = "hidden";
-          target.style.transition = "filter 400ms ease-out";
-          target.style.filter = "saturate(0%) contrast(50%)";
-          document.removeEventListener("mousemove", follow);
-        });
-      }
-    }
-  }
-
-  customElements.define("project-button", ProjectButton);
-  */
-</script>
-
 <style>
   .button-wrap {
     width: 100%;
     font-family: "Figtree";
-    /* aspect-ratio: 1; */
     height: auto;
     border-bottom: 1.5px solid var(--color-border-secondary);
     padding: 2rem 0rem;
@@ -243,18 +184,12 @@ if (mediaType === "image" && !images[imgPath]) {
     margin: 0 0.5rem;
   }
 
-  .media-wrap {
-    position: fixed;
-    text-align: center;
-    display: none;
-    z-index: 1000;
-    pointer-events: none;
-  }
-
   .media-content {
     width: 100%;
     aspect-ratio: 585/382;
     object-fit: cover;
+    border-bottom: none;
+    padding-bottom: 0;
     /* Rest state matches Vegas burn-in end values */
     filter: contrast(90%) saturate(90%);
     transition: filter 450ms cubic-bezier(0.3, 0.7, 0.2, 1);
@@ -321,12 +256,6 @@ if (mediaType === "image" && !images[imgPath]) {
   .coming-soon:focus-visible .coming-soon-label,
   .coming-soon.is-active .coming-soon-label {
     opacity: 1;
-  }
-
-
-  .media-content {
-    border-bottom: none;
-    padding-bottom: 0;
   }
 
   video {

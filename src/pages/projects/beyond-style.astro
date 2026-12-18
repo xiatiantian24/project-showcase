@@ -3,6 +3,57 @@ import "../../styles/global.css";
 import ProjectLayout from "../../layouts/ProjectLayout.astro";
 import { Image } from "astro:assets";
 import cover from "../../assets/images/bs-cover-main.png";
+
+const trustCompareSlides = [
+  {
+    draft: {
+      src: "/images/beyond-style/bs-1-a.png",
+      hover: "/images/beyond-style/bs-1-a-hover.png",
+      alt: "Draft product page with a “Shop from” call to action",
+      width: 701,
+      height: 1448,
+    },
+    final: {
+      src: "/images/beyond-style/bs-1-b.png",
+      hover: "/images/beyond-style/bs-1-b-hover.png",
+      alt: "Final product page with the revised call to action",
+      width: 701,
+      height: 1355,
+    },
+  },
+  {
+    draft: {
+      src: "/images/beyond-style/bs-2-a.png",
+      hover: "/images/beyond-style/bs-2-a-hover.png",
+      alt: "Draft seller policy module with full shipping and return descriptions",
+      width: 701,
+      height: 1605,
+    },
+    final: {
+      src: "/images/beyond-style/bs-2-b.png",
+      hover: "/images/beyond-style/bs-2-b-hover.png",
+      alt: "Final seller policy module with short, scannable policy lines",
+      width: 701,
+      height: 1355,
+    },
+  },
+  {
+    draft: {
+      src: "/images/beyond-style/bs-3-a.png",
+      hover: "/images/beyond-style/bs-3-a-hover.png",
+      alt: "Draft product page with the coupon placement under review",
+      width: 701,
+      height: 1448,
+    },
+    final: {
+      src: "/images/beyond-style/bs-3-b.png",
+      hover: "/images/beyond-style/bs-3-b-hover.png",
+      alt: "Final product page with the chosen coupon placement",
+      width: 701,
+      height: 1355,
+    },
+  },
+];
 ---
 
 <ProjectLayout
@@ -254,11 +305,12 @@ import cover from "../../assets/images/bs-cover-main.png";
               src="/images/beyond-style/bs-tryon-b.mp4"
               width="1248"
               height="720"
+              autoplay
               loop
               muted
               playsinline
               preload="auto"
-              data-play-after-view="1000"
+              data-play-in-view
             ></video>
           </div>
         </div>
@@ -298,11 +350,8 @@ import cover from "../../assets/images/bs-cover-main.png";
               class="prompt-trigger"
               aria-expanded="true"
               aria-controls="prompt-answer-a"
-              data-index="0"
             >
-              <span class="prompt-chevron" aria-hidden="true">
-                &gt;
-              </span>
+              <span aria-hidden="true">&gt;</span>
               <span>
                 Generated outfits are prone to errors when having too many items
                 in an outfit...
@@ -320,11 +369,8 @@ import cover from "../../assets/images/bs-cover-main.png";
               class="prompt-trigger"
               aria-expanded="false"
               aria-controls="prompt-answer-b"
-              data-index="1"
             >
-              <span class="prompt-chevron" aria-hidden="true">
-                &gt;
-              </span>
+              <span aria-hidden="true">&gt;</span>
               <span>
                 Generated human models can portrait a range of body shapes but are
                 poor at estimating sizing fit...
@@ -342,11 +388,8 @@ import cover from "../../assets/images/bs-cover-main.png";
               class="prompt-trigger"
               aria-expanded="false"
               aria-controls="prompt-answer-c"
-              data-index="2"
             >
-              <span class="prompt-chevron" aria-hidden="true">
-                &gt;
-              </span>
+              <span aria-hidden="true">&gt;</span>
               <span>
                 Lifestyle backgrounds are hard to balance between realism and
                 variety...
@@ -429,7 +472,7 @@ import cover from "../../assets/images/bs-cover-main.png";
               aria-expanded="true"
               aria-controls="trust-answer-a"
             >
-              <span class="prompt-chevron" aria-hidden="true">&gt;</span>
+              <span aria-hidden="true">&gt;</span>
               <span>CTA Copy</span>
             </button>
             <div class="prompt-answer" id="trust-answer-a">
@@ -448,7 +491,7 @@ import cover from "../../assets/images/bs-cover-main.png";
               aria-expanded="false"
               aria-controls="trust-answer-b"
             >
-              <span class="prompt-chevron" aria-hidden="true">&gt;</span>
+              <span aria-hidden="true">&gt;</span>
               <span>Description density</span>
             </button>
             <div class="prompt-answer" id="trust-answer-b">
@@ -464,7 +507,7 @@ import cover from "../../assets/images/bs-cover-main.png";
               aria-expanded="false"
               aria-controls="trust-answer-c"
             >
-              <span class="prompt-chevron" aria-hidden="true">&gt;</span>
+              <span aria-hidden="true">&gt;</span>
               <span>Coupon proximity</span>
             </button>
             <div class="prompt-answer" id="trust-answer-c">
@@ -481,138 +524,60 @@ import cover from "../../assets/images/bs-cover-main.png";
           <p>Iteration</p>
           <p>Final</p>
         </div>
-        <div class="prompt-image prompt-compare is-active">
-          <figure>
-            <figcaption>Draft</figcaption>
-            <div class="prompt-hover">
-              <img
-                src="/images/beyond-style/bs-1-a.png"
-                alt="Draft product page with a “Shop from” call to action"
-                loading="lazy"
-                width="701"
-                height="1448"
-              />
-              <img
-                class="prompt-hover-alt"
-                src="/images/beyond-style/bs-1-a-hover.png"
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                width="701"
-                height="1448"
-              />
+        {
+          trustCompareSlides.map(({ draft, final }, index) => (
+            <div
+              class:list={[
+                "prompt-image",
+                "prompt-compare",
+                { "is-active": index === 0 },
+              ]}
+            >
+              <figure>
+                <figcaption>Draft</figcaption>
+                <div class="prompt-hover">
+                  <img
+                    src={draft.src}
+                    alt={draft.alt}
+                    loading="lazy"
+                    width={draft.width}
+                    height={draft.height}
+                  />
+                  <img
+                    class="prompt-hover-alt"
+                    src={draft.hover}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    width={draft.width}
+                    height={draft.height}
+                  />
+                </div>
+              </figure>
+              <figure>
+                <figcaption>Final</figcaption>
+                <div class="prompt-hover">
+                  <img
+                    src={final.src}
+                    alt={final.alt}
+                    loading="lazy"
+                    width={final.width}
+                    height={final.height}
+                  />
+                  <img
+                    class="prompt-hover-alt"
+                    src={final.hover}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    width={final.width}
+                    height={final.height}
+                  />
+                </div>
+              </figure>
             </div>
-          </figure>
-          <figure>
-            <figcaption>Final</figcaption>
-            <div class="prompt-hover">
-              <img
-                src="/images/beyond-style/bs-1-b.png"
-                alt="Final product page with the revised call to action"
-                loading="lazy"
-                width="701"
-                height="1355"
-              />
-              <img
-                class="prompt-hover-alt"
-                src="/images/beyond-style/bs-1-b-hover.png"
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                width="701"
-                height="1355"
-              />
-            </div>
-          </figure>
-        </div>
-        <div class="prompt-image prompt-compare">
-          <figure>
-            <figcaption>Draft</figcaption>
-            <div class="prompt-hover">
-              <img
-                src="/images/beyond-style/bs-2-a.png"
-                alt="Draft seller policy module with full shipping and return descriptions"
-                loading="lazy"
-                width="701"
-                height="1605"
-              />
-              <img
-                class="prompt-hover-alt"
-                src="/images/beyond-style/bs-2-a-hover.png"
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                width="701"
-                height="1605"
-              />
-            </div>
-          </figure>
-          <figure>
-            <figcaption>Final</figcaption>
-            <div class="prompt-hover">
-              <img
-                src="/images/beyond-style/bs-2-b.png"
-                alt="Final seller policy module with short, scannable policy lines"
-                loading="lazy"
-                width="701"
-                height="1355"
-              />
-              <img
-                class="prompt-hover-alt"
-                src="/images/beyond-style/bs-2-b-hover.png"
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                width="701"
-                height="1355"
-              />
-            </div>
-          </figure>
-        </div>
-        <div class="prompt-image prompt-compare">
-          <figure>
-            <figcaption>Draft</figcaption>
-            <div class="prompt-hover">
-              <img
-                src="/images/beyond-style/bs-3-a.png"
-                alt="Draft product page with the coupon placement under review"
-                loading="lazy"
-                width="701"
-                height="1448"
-              />
-              <img
-                class="prompt-hover-alt"
-                src="/images/beyond-style/bs-3-a-hover.png"
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                width="701"
-                height="1448"
-              />
-            </div>
-          </figure>
-          <figure>
-            <figcaption>Final</figcaption>
-            <div class="prompt-hover">
-              <img
-                src="/images/beyond-style/bs-3-b.png"
-                alt="Final product page with the chosen coupon placement"
-                loading="lazy"
-                width="701"
-                height="1355"
-              />
-              <img
-                class="prompt-hover-alt"
-                src="/images/beyond-style/bs-3-b-hover.png"
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                width="701"
-                height="1355"
-              />
-            </div>
-          </figure>
-        </div>
+          ))
+        }
       </div>
     </div>
 
@@ -844,32 +809,39 @@ import cover from "../../assets/images/bs-cover-main.png";
     );
   }
 
-  function watchDeferredVideoPlay(
-    video: HTMLVideoElement,
-    delayMs: number,
-    signal: AbortSignal,
-  ) {
-    let timer = 0;
-    let started = false;
+  // First load often rejects play() before enough bytes arrive; never mark
+  // success until play() resolves, and paint a frame as soon as data exists.
+  function watchInViewVideoPlay(video: HTMLVideoElement, signal: AbortSignal) {
+    let inView = false;
 
-    const clear = () => {
-      window.clearTimeout(timer);
-      timer = 0;
+    const paintFrame = () => {
+      if (video.readyState < 2) return;
+      if (!video.paused && video.currentTime > 0) return;
+      try {
+        if (video.currentTime < 0.05) video.currentTime = 0.05;
+      } catch {
+        /* ignore seek before ready */
+      }
     };
+
+    const tryPlay = () => {
+      if (signal.aborted || !inView) return;
+      video.muted = true;
+      const attempt = video.play();
+      if (attempt !== undefined) {
+        void attempt.then(paintFrame).catch(() => {
+          /* retry on the next canplay / intersection pulse */
+        });
+      }
+    };
+
+    video.addEventListener("loadeddata", paintFrame, { signal });
+    video.addEventListener("canplay", tryPlay, { signal });
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (started || signal.aborted) return;
-        if (entry?.isIntersecting) {
-          clear();
-          timer = window.setTimeout(() => {
-            started = true;
-            observer.disconnect();
-            void video.play().catch(() => {});
-          }, delayMs);
-        } else {
-          clear();
-        }
+        inView = Boolean(entry?.isIntersecting);
+        if (inView) tryPlay();
       },
       { threshold: 0 },
     );
@@ -877,12 +849,11 @@ import cover from "../../assets/images/bs-cover-main.png";
 
     signal.addEventListener(
       "abort",
-      () => {
-        clear();
-        observer.disconnect();
-      },
+      () => observer.disconnect(),
       { once: true },
     );
+
+    if (video.readyState >= 2) paintFrame();
   }
 
   function setUpInteractiveModules() {
@@ -893,11 +864,8 @@ import cover from "../../assets/images/bs-cover-main.png";
     const { signal } = controller;
 
     document
-      .querySelectorAll<HTMLVideoElement>("video[data-play-after-view]")
-      .forEach((video) => {
-        const delayMs = Number(video.dataset.playAfterView) || 1000;
-        watchDeferredVideoPlay(video, delayMs, signal);
-      });
+      .querySelectorAll<HTMLVideoElement>("video[data-play-in-view]")
+      .forEach((video) => watchInViewVideoPlay(video, signal));
 
     document.querySelectorAll(".prompt-module").forEach((module) => {
       const accordion = module.querySelector<HTMLElement>(".prompt-accordion");
@@ -1032,28 +1000,11 @@ import cover from "../../assets/images/bs-cover-main.png";
     width: 100%;
   }
 
-  .asset-placeholder {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--color-bg-secondary);
-    color: var(--color-text-tertiary);
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.04rem;
-  }
-
   .tip-container {
     display: flex;
     flex-direction: column;
     gap: 2.5rem 3rem;
     margin-bottom: 2rem;
-  }
-
-  .link-next-part {
-    border-bottom: none;
   }
 
   .prompt-module {
@@ -1073,7 +1024,6 @@ import cover from "../../assets/images/bs-cover-main.png";
   .prompt-title {
     max-width: 26rem;
     margin: 0;
-    line-height: 1.1;
     font-family: "LT Cushion";
     font-weight: 375;
     font-style: normal;
@@ -1330,7 +1280,6 @@ import cover from "../../assets/images/bs-cover-main.png";
     position: relative;
     display: block;
     overflow: hidden;
-    cursor: inherit;
   }
 
   .prompt-hover img {
@@ -1361,12 +1310,9 @@ import cover from "../../assets/images/bs-cover-main.png";
       gap: 2rem;
       padding: 2rem 2rem 0;
     }
-  }
 
-  @media (min-width: 1024px) {
     .prompt-module {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      /* border-radius: var(--border-radius-reg); */
     }
 
     .prompt-text {
