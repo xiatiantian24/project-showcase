@@ -254,11 +254,11 @@ import cover from "../../assets/images/bs-cover-main.png";
               src="/images/beyond-style/bs-tryon-b.mp4"
               width="1248"
               height="720"
-              autoplay
               loop
               muted
               playsinline
               preload="auto"
+              data-play-after-view="1000"
             ></video>
           </div>
         </div>
@@ -844,12 +844,60 @@ import cover from "../../assets/images/bs-cover-main.png";
     );
   }
 
+  function watchDeferredVideoPlay(
+    video: HTMLVideoElement,
+    delayMs: number,
+    signal: AbortSignal,
+  ) {
+    let timer = 0;
+    let started = false;
+
+    const clear = () => {
+      window.clearTimeout(timer);
+      timer = 0;
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (started || signal.aborted) return;
+        if (entry?.isIntersecting) {
+          clear();
+          timer = window.setTimeout(() => {
+            started = true;
+            observer.disconnect();
+            void video.play().catch(() => {});
+          }, delayMs);
+        } else {
+          clear();
+        }
+      },
+      { threshold: 0 },
+    );
+    observer.observe(video);
+
+    signal.addEventListener(
+      "abort",
+      () => {
+        clear();
+        observer.disconnect();
+      },
+      { once: true },
+    );
+  }
+
   function setUpInteractiveModules() {
     const controller = new AbortController();
     document.addEventListener("astro:before-swap", () => controller.abort(), {
       once: true,
     });
     const { signal } = controller;
+
+    document
+      .querySelectorAll<HTMLVideoElement>("video[data-play-after-view]")
+      .forEach((video) => {
+        const delayMs = Number(video.dataset.playAfterView) || 1000;
+        watchDeferredVideoPlay(video, delayMs, signal);
+      });
 
     document.querySelectorAll(".prompt-module").forEach((module) => {
       const accordion = module.querySelector<HTMLElement>(".prompt-accordion");
