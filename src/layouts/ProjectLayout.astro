@@ -344,10 +344,16 @@ const {
       font-family: "LT Cushion";
       font-weight: 375;
       letter-spacing: -0.075rem;
-      line-height: 0.9;
+      line-height: 1;
       transform: scaleY(1.05);
       margin: 0.5rem 0;
       color: var(--color-text-headline);
+    }
+
+    @media (min-width: 768px) {
+      h1 {
+        line-height: 0.9;
+      }
     }
 
     h2 {
