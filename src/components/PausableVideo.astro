@@ -18,6 +18,16 @@
 <script>
   const SHOW_AFTER_TAP_MS = 3000;
 
+  // A tap outside a video hides its button right away. This listens for pointerdown because
+  // iOS Safari doesn't pass clicks on plain page areas up to the document
+  document.addEventListener("pointerdown", (event) => {
+    document.querySelectorAll(".pausable-video.is-tapped").forEach((wrap) => {
+      if (!wrap.contains(event.target as Node)) {
+        wrap.classList.remove("is-tapped");
+      }
+    });
+  });
+
   document.addEventListener("astro:page-load", () => {
     document.querySelectorAll<HTMLElement>(".pausable-video").forEach((wrap) => {
       const video = wrap.querySelector("video");
