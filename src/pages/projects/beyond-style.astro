@@ -1052,6 +1052,12 @@ const trustCompareSlides = [
     background-color: var(--color-bg-figure);
   }
 
+  /* Scoped to the interactive panels: their text turns light in dark mode, so the backdrop has to turn dark */
+  :global(:root.dark) .prompt-module,
+  :global(:root.dark) .view-frame {
+    --color-bg-figure: rgb(76, 76, 75);
+  }
+
   .prompt-text {
     display: flex;
     flex-direction: column;
