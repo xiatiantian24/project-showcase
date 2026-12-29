@@ -1,0 +1,125 @@
+---
+// Adds a pause/play button to the bottom right of whatever holds a <video>, shown on
+// hover, tap or keyboard focus.
+---
+
+<div class="pausable-video">
+  <slot />
+  <button type="button" class="video-toggle" aria-label="Pause video">
+    <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M4 3h3v10H4zM9 3h3v10H9z"></path>
+    </svg>
+    <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M5 3l8 5-8 5z"></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  const SHOW_AFTER_TAP_MS = 3000;
+
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLElement>(".pausable-video").forEach((wrap) => {
+      const video = wrap.querySelector("video");
+      const button = wrap.querySelector<HTMLButtonElement>(".video-toggle");
+      if (!video || !button) return;
+      let hideTimer = 0;
+
+      const sync = () => {
+        button.toggleAttribute("data-paused", video.paused);
+        button.setAttribute(
+          "aria-label",
+          video.paused ? "Play video" : "Pause video",
+        );
+      };
+      video.addEventListener("play", sync);
+      video.addEventListener("pause", sync);
+      sync();
+
+      button.addEventListener("click", () => {
+        if (video.paused) {
+          delete video.dataset.userPaused;
+          video.muted = true;
+          video.play().catch(() => {});
+        } else {
+          // Scripts that start videos on scroll check this and leave it paused
+          video.dataset.userPaused = "";
+          video.pause();
+        }
+      });
+
+      // Touch screens have no hover, so a tap shows the button for a moment
+      wrap.addEventListener("click", () => {
+        window.clearTimeout(hideTimer);
+        wrap.classList.add("is-tapped");
+        hideTimer = window.setTimeout(
+          () => wrap.classList.remove("is-tapped"),
+          SHOW_AFTER_TAP_MS,
+        );
+      });
+    });
+  });
+</script>
+
+<style>
+  .pausable-video {
+    position: relative;
+    width: 100%;
+  }
+
+  .video-toggle {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1.5px solid
+      color-mix(in srgb, var(--color-text-highlight) 8%, transparent);
+    border-radius: 50%;
+    /* Frosted glass with a slight dark tint. This token is dark in both themes,
+       which suits the videos' light backgrounds. */
+    background-color: color-mix(
+      in srgb,
+      var(--color-text-highlight) 5%,
+      transparent
+    );
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    color: var(--color-text-highlight);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease-in-out;
+  }
+
+  .video-toggle svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    fill: currentColor;
+  }
+
+  .video-toggle .icon-play,
+  .video-toggle[data-paused] .icon-pause {
+    display: none;
+  }
+
+  .video-toggle[data-paused] .icon-play {
+    display: block;
+  }
+
+  .is-tapped .video-toggle,
+  .video-toggle:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (hover: hover) {
+    .pausable-video:hover .video-toggle {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+</style>

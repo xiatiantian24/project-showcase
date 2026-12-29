@@ -361,9 +361,8 @@ video {
 
 .link-next-part:hover {
   color: var(--color-text-main);
-}
-
-.link-next-part:hover {
+  /* Must be repeated here: the global `a:hover` border outranks `.link-next-part` */
+  border-bottom: none;
   transform: translateY(4px);
 }
 

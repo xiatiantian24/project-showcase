@@ -92,7 +92,6 @@ import ProjectButton from "../components/ProjectButton.astro";
   </div>
 </div>
 
-<!-- Runs before first paint so the hero doesn't flash before the intro -->
 <script is:inline>
   (() => {
     const hero = document.getElementById("hero");
@@ -123,10 +122,11 @@ import ProjectButton from "../components/ProjectButton.astro";
       title="Powering generative capabilities for fashion e-commerce"
       description="BorderX Lab"
       scopes={["AI Products and Features", "Growth Experiment"]}
-      mediaType="image"
-      imgPath="../assets/images/bs-cover-main.png"
+      mediaType="video"
+      videoSrc="/videos/beyond-style/beyond-style-thumbnail.mp4"
+      posterSrc="/images/beyond-style/bs-poster.png"
       href="/projects/beyond-style"
-      altText="Cover image for the BorderX Lab project"
+      altText="Cover video for the BorderX Lab project"
     />
     <ProjectButton
       title="Streamliming shift scheduling for nurses"

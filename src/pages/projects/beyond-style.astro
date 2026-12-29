@@ -1,8 +1,7 @@
 ---
 import "../../styles/global.css";
 import ProjectLayout from "../../layouts/ProjectLayout.astro";
-import { Image } from "astro:assets";
-import cover from "../../assets/images/bs-cover-main.png";
+import PausableVideo from "../../components/PausableVideo.astro";
 
 const trustCompareSlides = [
   {
@@ -85,15 +84,23 @@ const trustCompareSlides = [
   ]}
 >
   <!-- Cover Image -->
-  <Image
-    class="cover-img mx-auto"
-    src={cover}
-    alt="BeyondStyle generative features across the Product Detail Page"
-    slot="cover-img"
-    loading="eager"
-    widths={[960, 1440, 2160]}
-    sizes="(min-width: 1024px) 75vw, 100vw"
-  />
+  <PausableVideo slot="cover-img">
+    <video
+      class="cover-img mx-auto"
+      style="aspect-ratio: 585/382; object-fit: cover;"
+      aria-label="BeyondStyle generative features across the Product Detail Page"
+      poster="/images/beyond-style/bs-poster.png"
+      data-start-when-visible
+      loop
+      muted
+      playsinline
+    >
+      <source
+        src="/videos/beyond-style/beyond-style-cover-high-res.mp4"
+        type="video/mp4"
+      />
+    </video>
+  </PausableVideo>
 
   <div class="project-content px-6" slot="content">
     <!-- Problem -->
@@ -250,13 +257,22 @@ const trustCompareSlides = [
 
     <div class="figure-large figure-pair mx-auto">
       <div>
-        <img
-          src="/images/beyond-style/bs-faq-a.png"
-          alt="FAQ answer as a generic text response using only product knowledge"
-          loading="lazy"
-          width="2940"
-          height="2100"
-        />
+        <PausableVideo>
+          <!-- The background color shows if the video doesn't load -->
+          <video
+            style="display: block; aspect-ratio: 2940/2100; object-fit: cover; background-color: var(--color-bg-figure);"
+            aria-label="FAQ answer as a generic text response using only product knowledge"
+            data-start-when-visible
+            loop
+            muted
+            playsinline
+          >
+            <source
+              src="/videos/beyond-style/beyond-style-faq-a.mp4"
+              type="video/mp4"
+            />
+          </video>
+        </PausableVideo>
         <figcaption>
           Generic text response with sole product knowledge
         </figcaption>
@@ -289,31 +305,34 @@ const trustCompareSlides = [
 
     <div class="figure-large figure-pair mx-auto">
       <div>
-        <img
-          src="/images/beyond-style/bs-tryon-a.png"
-          alt="Try-on design option"
-          loading="lazy"
-          width="2940"
-          height="2115"
-        />
+        <PausableVideo>
+          <video
+            src="/videos/beyond-style/beyond-style-tryon-a.mp4"
+            style="display: block; aspect-ratio: 2940/2115; object-fit: cover; background-color: var(--color-bg-figure);"
+            aria-label="Real-time try-on design option"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            data-play-in-view></video>
+        </PausableVideo>
         <figcaption>Real-time try-on</figcaption>
       </div>
       <div>
-        <div class="figure-video" style="aspect-ratio: 2940/2115;">
-          <div class="figure-video-frame">
-            <video
-              src="/images/beyond-style/bs-tryon-b.mp4"
-              width="1248"
-              height="720"
-              autoplay
-              loop
-              muted
-              playsinline
-              preload="auto"
-              data-play-in-view
-            ></video>
-          </div>
-        </div>
+        <PausableVideo>
+          <!-- Same shape as the image beside it; the color shows if the video doesn't load -->
+          <video
+            src="/videos/beyond-style/beyond-style-tryon-b.mp4"
+            style="display: block; aspect-ratio: 2940/2115; object-fit: cover; background-color: var(--color-bg-figure);"
+            aria-label="Pre-generated outfit views"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            data-play-in-view></video>
+        </PausableVideo>
         <figcaption>Pre-generated outfits</figcaption>
       </div>
     </div>
@@ -732,6 +751,8 @@ const trustCompareSlides = [
 </ProjectLayout>
 
 <script>
+  import "../../scripts/startWhenVisible";
+
   const AUTO_ADVANCE_MS = 5500;
 
   function slideTo(images: Element[], index: number) {
@@ -751,7 +772,8 @@ const trustCompareSlides = [
     });
   }
 
-  // Advance while in view, and restart the wait after any interaction
+  // Advance while in view, and restart the wait after any interaction.
+  // Clicking one of the stopOn elements ends auto-advance until the page is left.
   function watchAutoAdvance(
     root: Element,
     {
@@ -759,11 +781,13 @@ const trustCompareSlides = [
       getIndex,
       goTo,
       signal,
+      stopOn = [],
     }: {
       count: number;
       getIndex: () => number;
       goTo: (index: number) => void;
       signal: AbortSignal;
+      stopOn?: Element[];
     },
   ) {
     if (count < 2) return;
@@ -771,6 +795,7 @@ const trustCompareSlides = [
 
     let timer = 0;
     let inView = false;
+    let stopped = false;
 
     const clear = () => {
       window.clearTimeout(timer);
@@ -779,7 +804,7 @@ const trustCompareSlides = [
 
     const schedule = () => {
       clear();
-      if (!inView || signal.aborted) return;
+      if (stopped || !inView || signal.aborted) return;
       timer = window.setTimeout(() => {
         goTo((getIndex() + 1) % count);
         schedule();
@@ -799,6 +824,16 @@ const trustCompareSlides = [
 
     root.addEventListener("pointerdown", schedule, { signal });
     root.addEventListener("focusin", schedule, { signal });
+    stopOn.forEach((element) =>
+      element.addEventListener(
+        "click",
+        () => {
+          stopped = true;
+          clear();
+        },
+        { signal },
+      ),
+    );
     signal.addEventListener(
       "abort",
       () => {
@@ -826,6 +861,7 @@ const trustCompareSlides = [
 
     const tryPlay = () => {
       if (signal.aborted || !inView) return;
+      if (video.dataset.userPaused !== undefined) return;
       video.muted = true;
       const attempt = video.play();
       if (attempt !== undefined) {
@@ -837,6 +873,8 @@ const trustCompareSlides = [
 
     video.addEventListener("loadeddata", paintFrame, { signal });
     video.addEventListener("canplay", tryPlay, { signal });
+    // A page transition can leave the video unloaded or errored, so restart it
+    if (video.readyState === 0) video.load();
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -924,6 +962,7 @@ const trustCompareSlides = [
         getIndex,
         goTo,
         signal,
+        stopOn: [...module.querySelectorAll(".prompt-trigger")],
       });
     });
 

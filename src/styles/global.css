@@ -39,6 +39,13 @@
   }
 }
 
+@media (min-width: 1920px) {
+  :root,
+  :root.light {
+    --content-max-width: 48rem;
+  }
+}
+
 /* 1.5px can't be drawn evenly on 1x screens, so links round to 1px or 2px */
 @media (max-resolution: 1.49dppx) {
   :root {
